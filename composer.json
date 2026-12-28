@@ -16,15 +16,15 @@
     ],
     "authors": [
         {
-            "name": "php-oauth-oidc contributors",
-            "homepage": "https://github.com/sritterkh/php-oauth-oidc/graphs/contributors"
+            "name": "php-openid contributors",
+            "homepage": "https://github.com/sritterkh/php-openid/graphs/contributors"
         }
     ],
-    "homepage": "https://github.com/sritterkh/php-oauth-oidc",
+    "homepage": "https://github.com/sritterkh/php-openid",
     "support": {
-        "issues": "https://github.com/sritterkh/php-oauth-oidc/issues",
-        "source": "https://github.com/sritterkh/php-oauth-oidc",
-        "security": "https://github.com/sritterkh/php-oauth-oidc/security/policy"
+        "issues": "https://github.com/sritterkh/php-openid/issues",
+        "source": "https://github.com/sritterkh/php-openid",
+        "security": "https://github.com/sritterkh/php-openid/security/policy"
     },
     "require": {
         "php": ">=8.4",

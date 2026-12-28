@@ -1,6 +1,6 @@
 name: Close pull request
 
-# This repository is a read-only split of the php-oauth-oidc monorepository. Pull requests are redirected there.
+# This repository is a read-only split of the php-openid monorepository. Pull requests are redirected there.
 # pull_request_target is required to comment on and close pull requests from forks. It is safe here because the
 # workflow never checks out or executes code from the pull request.
 
@@ -21,4 +21,4 @@ jobs:
         with:
           comment: |
             Thank you for your contribution! This repository is a read-only split of the
-            [php-oauth-oidc monorepository](https://github.com/sritterkh/php-oauth-oidc). Please open your pull request there.
+            [php-openid monorepository](https://github.com/sritterkh/php-openid). Please open your pull request there.

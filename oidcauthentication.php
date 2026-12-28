@@ -2,13 +2,13 @@
 
 /**
  * Plugin Name:       OpenID Connect Authentication
- * Plugin URI:        https://github.com/sritterkh/php-oauth-oidc/tree/main/packages/wordpress-oidcauthentication
+ * Plugin URI:        https://github.com/sritterkh/php-openid/tree/main/packages/wordpress-oidcauthentication
  * Description:       OpenID Connect login for WordPress: secure by default, with pushed authorization requests, security profiles, several providers, user provisioning and single logout.
  * Version:           1.0.0-dev
  * Requires at least: 6.8
  * Requires PHP:      8.4
- * Author:            php-oauth-oidc contributors
- * Author URI:        https://github.com/sritterkh/php-oauth-oidc
+ * Author:            php-openid contributors
+ * Author URI:        https://github.com/sritterkh/php-openid
  * License:           MIT
  * License URI:       https://opensource.org/license/mit
  * Text Domain:       oidcauthentication

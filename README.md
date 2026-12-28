@@ -3,20 +3,20 @@
 **OpenID Connect login for WordPress — secure by default, with pushed authorization requests, security profiles,
 several providers, user provisioning and single logout.**
 
-[![CI](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml)
+[![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
 [![WordPress](https://img.shields.io/badge/WordPress-6.8%20%E2%80%93%207.2-blue.svg?logo=wordpress)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-%E2%89%A5%208.4-777bb4.svg?logo=php)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Part of [php-oauth-oidc](https://github.com/sritterkh/php-oauth-oidc). Plugin slug and text domain: `oidcauthentication`.
+Part of [php-openid](https://github.com/sritterkh/php-openid). Plugin slug and text domain: `oidcauthentication`.
 
 > [!WARNING]
 > Under development, not yet released. The settings page in the WordPress admin is still missing; providers are
 > configured in code for now.
 
 > [!NOTE]
-> This is a read-only split of the php-oauth-oidc monorepository. Please open issues and pull requests
-> [there](https://github.com/sritterkh/php-oauth-oidc).
+> This is a read-only split of the php-openid monorepository. Please open issues and pull requests
+> [there](https://github.com/sritterkh/php-openid).
 
 ## Installation
 
@@ -60,7 +60,7 @@ providers:
 
 Alternatively, return the same structure from a PHP file, or add providers with the filter
 `oidcauthentication_providers`. The protocol options (security profiles, PAR, `extensions.jar` with `by_reference`,
-`extensions.dpop`, `extensions.mtls`, …) are those of [`sritterkh/openid-connect`](https://github.com/sritterkh/php-openid-connect).
+`extensions.dpop`, `extensions.mtls`, …) are those of [`sritterkh/openid-connect`](https://github.com/sritterkh/php-openid-openid-connect).
 
 Register these URLs at the provider (`{provider}` is the key below `providers`):
 
