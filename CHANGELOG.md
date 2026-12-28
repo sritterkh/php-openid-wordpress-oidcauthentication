@@ -16,5 +16,11 @@ All notable changes to this plugin are documented in this file. The format follo
   to profile fields and user meta, role mapping with synchronisation.
 - Single logout: RP-initiated logout, back- and front-channel logout for all kinds of requests.
 - Password logins can be disabled for linked users, for roles or for everybody, with a break-glass constant.
+- Settings page *Settings › OpenID Connect*: presets, provider form with encrypted secrets, URLs to register,
+  connection test, security grade with findings, negotiated configuration and public client keys, password login
+  policy.
+- Access conditions on claims (`provisioning.access`).
+- Linked identities in the user profile for administrators, with manual linking and unlinking.
+- English and German translations.
 - Endpoints as actions of `wp-login.php`: no rewrite rules, works with every permalink setting.
 - Integration tests against a real WordPress on SQLite with an in-process OpenID Provider.

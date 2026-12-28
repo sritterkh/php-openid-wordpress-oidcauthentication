@@ -10,6 +10,8 @@ use Psr\Log\LoggerInterface;
 use Sritterkh\Jose\WebToken\WebTokenJoseProvider;
 use Sritterkh\OAuth\Http\Environment;
 use Sritterkh\OAuth\Http\SystemClock;
+use Sritterkh\WordPressOidcAuthentication\Admin\SettingsPage;
+use Sritterkh\WordPressOidcAuthentication\Admin\UserProfile;
 use Sritterkh\WordPressOidcAuthentication\Configuration\PluginSettings;
 use Sritterkh\WordPressOidcAuthentication\Configuration\ProviderRepository;
 use Sritterkh\WordPressOidcAuthentication\Environment\Logger;
@@ -69,11 +71,19 @@ final class Plugin
         return self::$instance ?? throw new LogicException('The plugin has not been booted.');
     }
 
+    private function loadTranslations(string $locale): void
+    {
+        unload_textdomain(self::TEXT_DOMAIN, true);
+        // WordPress prefers the .l10n.php file next to the given .mo file.
+        load_textdomain(self::TEXT_DOMAIN, \dirname($this->file) . '/languages/' . self::TEXT_DOMAIN . '-' . $locale . '.mo', $locale);
+    }
+
     private function registerHooks(): void
     {
-        add_action('init', function (): void {
-            load_plugin_textdomain(self::TEXT_DOMAIN, false, \dirname(plugin_basename($this->file)) . '/languages');
-        });
+        // Loaded from the plugin folder by absolute path, so the translations also work when the plugin is installed
+        // outside the plugin directory (e.g. with Composer); reloaded when the locale is switched.
+        add_action('init', fn() => $this->loadTranslations(determine_locale()));
+        add_action('change_locale', fn(string $locale) => $this->loadTranslations($locale));
 
         foreach (Endpoints::ALL as $endpoint) {
             add_action('login_form_' . Endpoints::ACTION_PREFIX . $endpoint, function () use ($endpoint): void {
@@ -105,6 +115,11 @@ final class Plugin
         foreach ([ProviderRepository::OPTION, PluginSettings::OPTION] as $option) {
             add_action('update_option_' . $option, $this->reset(...));
             add_action('add_option_' . $option, $this->reset(...));
+        }
+
+        if (is_admin()) {
+            new SettingsPage($this)->register();
+            new UserProfile($this)->register();
         }
     }
 

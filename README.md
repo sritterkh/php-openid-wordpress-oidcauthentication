@@ -11,8 +11,7 @@ several providers, user provisioning and single logout.**
 Part of [php-openid](https://github.com/sritterkh/php-openid). Plugin slug and text domain: `oidcauthentication`.
 
 > [!WARNING]
-> Under development, not yet released. The settings page in the WordPress admin is still missing; providers are
-> configured in code for now.
+> Under development, not yet released.
 
 > [!NOTE]
 > This is a read-only split of the php-openid monorepository. Please open issues and pull requests
@@ -25,6 +24,14 @@ composer require sritterkh/wordpress-oidcauthentication
 ```
 
 Release archives with a scoped `vendor/` directory for installations without Composer will follow.
+
+## Settings
+
+Under *Settings › OpenID Connect*, administrators add providers from presets (Keycloak, Microsoft Entra ID, Google,
+AD FS, Auth0, any OpenID Provider, Bare.ID), see the URLs to register at the provider, test the connection and get a
+security grade with findings, the negotiated configuration and the public client keys. Secrets and pasted keys are
+stored encrypted with the keys and salts of `wp-config.php`; references (`env://`, `file://`) are stored as they are.
+The page also sets who may still sign in with a password.
 
 ## Providers as code
 
@@ -84,7 +91,9 @@ Refuse logins with the filter `oidcauthentication_authenticate` (return a `WP_Er
 
 ## Users
 
-Identities (issuer + subject) are linked to users in user meta. Mapped profile fields, user meta (`meta.<key>`) and
+Access conditions on claims decide who may sign in at all (`provisioning.access`, e.g. `groups = editors`; any or all
+conditions). Identities (issuer + subject) are linked to users in user meta; administrators see them in the section
+*Single sign-on* of the user profile, where they can unlink them or link an identity manually. Mapped profile fields, user meta (`meta.<key>`) and
 roles are updated at every login. Passwords, capabilities and session data can never be set from claims, and e-mail
 addresses marked as unverified are not taken over.
 

@@ -1,0 +1,668 @@
+# Translations of OpenID Connect Authentication.
+# Copyright (C) 2026 Steffen Ritter
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenID Connect Authentication\n"
+"Report-Msgid-Bugs-To: https://github.com/sritterkh/php-openid/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: oidcauthentication\n"
+
+msgid "Single sign-on"
+msgstr "Single Sign-on"
+
+msgid "Identities at login providers that sign in as this user. They are linked at the first login; unlink an identity to make the next login with it a first login again."
+msgstr "Identitäten bei Login-Anbietern, die sich als dieser Benutzer anmelden. Sie werden bei der ersten Anmeldung verknüpft; trennen Sie eine Identität, damit die nächste Anmeldung damit wieder eine erste Anmeldung ist."
+
+msgid "Provider"
+msgstr "Anbieter"
+
+msgid "Subject"
+msgstr "Subject"
+
+msgid "Issuer"
+msgstr "Issuer"
+
+msgid "Last login"
+msgstr "Letzte Anmeldung"
+
+msgid "No linked identity."
+msgstr "Keine verknüpfte Identität."
+
+msgid "Unlink"
+msgstr "Trennen"
+
+msgid "Subject (\"sub\") at the provider"
+msgstr "Subject („sub“) beim Anbieter"
+
+msgid "Link identity"
+msgstr "Identität verknüpfen"
+
+msgid "The identity was linked."
+msgstr "Die Identität wurde verknüpft."
+
+msgid "The identity was unlinked."
+msgstr "Die Identität wurde getrennt."
+
+msgid "Select a provider and enter the subject of the user at the provider."
+msgstr "Wählen Sie einen Anbieter und geben Sie das Subject des Benutzers beim Anbieter ein."
+
+msgid "This identity is already linked to another user."
+msgstr "Diese Identität ist bereits mit einem anderen Benutzer verknüpft."
+
+msgid "You are not allowed to change the linked identities."
+msgstr "Sie dürfen die verknüpften Identitäten nicht ändern."
+
+msgid "OpenID Connect"
+msgstr "OpenID Connect"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "You are not allowed to manage the login providers."
+msgstr "Sie dürfen die Login-Anbieter nicht verwalten."
+
+msgid "A provider with this identifier exists already."
+msgstr "Ein Anbieter mit dieser Kennung existiert bereits."
+
+msgid "Sign in"
+msgstr "Anmelden"
+
+msgid "Sign in with Microsoft"
+msgstr "Mit Microsoft anmelden"
+
+msgid "Sign in with Google"
+msgstr "Mit Google anmelden"
+
+msgid "Sign in with your company account"
+msgstr "Mit Ihrem Firmenkonto anmelden"
+
+msgid "Sign in with Bare.ID"
+msgstr "Mit Bare.ID anmelden"
+
+msgid "shown in the Bare.ID administration"
+msgstr "wird in der Bare.ID-Verwaltung angezeigt"
+
+msgid "Self-hosted Keycloak."
+msgstr "Selbst betriebenes Keycloak."
+
+msgid "Microsoft Entra ID (formerly Azure AD) for Microsoft 365 organisations."
+msgstr "Microsoft Entra ID (früher Azure AD) für Microsoft-365-Organisationen."
+
+msgid "Google accounts and Google Workspace."
+msgstr "Google-Konten und Google Workspace."
+
+msgid "Active Directory Federation Services for on-premises Active Directory."
+msgstr "Active Directory Federation Services für lokales Active Directory."
+
+msgid "Auth0 by Okta, a hosted identity platform."
+msgstr "Auth0 von Okta, eine gehostete Identitätsplattform."
+
+msgid "Any OpenID Provider supporting OpenID Connect Discovery."
+msgstr "Jeder OpenID Provider mit Unterstützung für OpenID Connect Discovery."
+
+msgid "Managed Keycloak from Germany with passkeys, MFA and account self-service."
+msgstr "Managed Keycloak aus Deutschland mit Passkeys, MFA und Konto-Self-Service."
+
+msgid "excellent"
+msgstr "sehr gut"
+
+msgid "good"
+msgstr "gut"
+
+msgid "acceptable"
+msgstr "akzeptabel"
+
+msgid "weak"
+msgstr "schwach"
+
+msgid "insecure"
+msgstr "unsicher"
+
+#, php-format
+msgid "The authorization server cannot be used: %s"
+msgstr "Der Autorisierungsserver kann nicht verwendet werden: %s"
+
+msgid "Check the issuer and the server configuration."
+msgstr "Prüfen Sie den Issuer und die Konfiguration des Servers."
+
+msgid "The legacy profile disables current best practice (e.g. mandatory PKCE and TLS)."
+msgstr "Das Legacy-Profil schaltet aktuelle Best Practices ab (z. B. verpflichtendes PKCE und TLS)."
+
+msgid "Use the baseline or a stricter profile once the authorization server supports it."
+msgstr "Verwenden Sie das Basisprofil oder ein strengeres, sobald der Autorisierungsserver es unterstützt."
+
+#, php-format
+msgid "Strict security profiles are active (%s)."
+msgstr "Strenge Sicherheitsprofile sind aktiv (%s)."
+
+msgid "The baseline profile (OAuth 2.0 Security Best Current Practice) is active."
+msgstr "Das Basisprofil (OAuth 2.0 Security Best Current Practice) ist aktiv."
+
+msgid "Consider the OAuth 2.1 profile or a stricter one such as FAPI 2.0 for sensitive applications."
+msgstr "Für sensible Anwendungen empfiehlt sich das Profil OAuth 2.1 oder ein strengeres wie FAPI 2.0."
+
+#, php-format
+msgid "\"%s\" does not use TLS."
+msgstr "„%s“ verwendet kein TLS."
+
+msgid "Use https for all endpoints and redirect URIs."
+msgstr "Verwenden Sie https für alle Endpunkte und Redirect-URIs."
+
+msgid "Plain HTTP is used on loopback addresses, which is acceptable for local development only."
+msgstr "Auf Loopback-Adressen wird unverschlüsseltes HTTP verwendet; das ist nur für die lokale Entwicklung akzeptabel."
+
+msgid "Use https for all non-local deployments."
+msgstr "Verwenden Sie https für alle nicht lokalen Installationen."
+
+msgid "All endpoints and redirect URIs use TLS."
+msgstr "Alle Endpunkte und Redirect-URIs verwenden TLS."
+
+msgid "PKCE is not used: authorization codes can be injected or stolen."
+msgstr "PKCE wird nicht verwendet: Autorisierungscodes können eingeschleust oder gestohlen werden."
+
+msgid "Use an authorization server supporting PKCE with S256."
+msgstr "Verwenden Sie einen Autorisierungsserver, der PKCE mit S256 unterstützt."
+
+#, php-format
+msgid "PKCE is used with %s."
+msgstr "PKCE wird mit %s verwendet."
+
+msgid "Use S256; \"plain\" does not protect against interception."
+msgstr "Verwenden Sie S256; „plain“ schützt nicht vor dem Abfangen."
+
+msgid "Authorization responses must identify their issuer (mix-up attack protection)."
+msgstr "Autorisierungsantworten müssen ihren Issuer nennen (Schutz vor Mix-up-Angriffen)."
+
+msgid "The authorization server does not advertise issuer identification in authorization responses."
+msgstr "Der Autorisierungsserver kündigt keine Issuer-Identifikation in Autorisierungsantworten an."
+
+msgid "Enable RFC 9207 support at the authorization server, especially when several servers are used."
+msgstr "Aktivieren Sie RFC 9207 am Autorisierungsserver, besonders wenn mehrere Server verwendet werden."
+
+#, php-format
+msgid "Tokens signed with %s are accepted."
+msgstr "Mit %s signierte Tokens werden akzeptiert."
+
+msgid "Restrict the accepted algorithms to PS256, ES256 or EdDSA if the server supports them."
+msgstr "Beschränken Sie die akzeptierten Algorithmen auf PS256, ES256 oder EdDSA, wenn der Server sie unterstützt."
+
+#, php-format
+msgid "The setting \"%s\" is %s seconds."
+msgstr "Die Einstellung „%s“ beträgt %s Sekunden."
+
+msgid "Reduce the value to limit the window for replay and stale transactions."
+msgstr "Verringern Sie den Wert, um das Zeitfenster für Replays und veraltete Transaktionen zu begrenzen."
+
+msgid "Access and refresh tokens are bound to a key of the client (DPoP): stolen tokens cannot be used."
+msgstr "Access- und Refresh-Tokens sind an einen Schlüssel des Clients gebunden (DPoP): Gestohlene Tokens sind nutzlos."
+
+msgid "Access tokens are bound to the TLS client certificate: stolen tokens cannot be used."
+msgstr "Access-Tokens sind an das TLS-Client-Zertifikat gebunden: Gestohlene Tokens sind nutzlos."
+
+msgid "The client presents a certificate, but the server does not issue certificate-bound access tokens."
+msgstr "Der Client legt ein Zertifikat vor, aber der Server stellt keine zertifikatsgebundenen Access-Tokens aus."
+
+msgid "Enable certificate-bound access tokens at the server or use DPoP."
+msgstr "Aktivieren Sie zertifikatsgebundene Access-Tokens am Server oder verwenden Sie DPoP."
+
+msgid "Access tokens are bearer tokens: whoever obtains them can use them."
+msgstr "Access-Tokens sind Bearer-Tokens: Wer sie erlangt, kann sie verwenden."
+
+msgid "The server supports sender-constrained tokens: enable DPoP or mTLS."
+msgstr "Der Server unterstützt an den Absender gebundene Tokens: Aktivieren Sie DPoP oder mTLS."
+
+msgid "Use sender-constrained tokens (DPoP or mTLS) when the server supports them."
+msgstr "Verwenden Sie an den Absender gebundene Tokens (DPoP oder mTLS), sobald der Server sie unterstützt."
+
+msgid "Request objects are unsigned (\"alg\": \"none\") and protect nothing."
+msgstr "Request-Objekte sind unsigniert („alg“: „none“) und schützen nichts."
+
+msgid "Sign request objects with the client key."
+msgstr "Signieren Sie Request-Objekte mit dem Client-Schlüssel."
+
+msgid "Authorization requests are signed request objects: their integrity and origin are verified by the server."
+msgstr "Autorisierungsanfragen sind signierte Request-Objekte: Der Server prüft ihre Integrität und Herkunft."
+
+msgid "Authorization requests are pushed to the server; the browser only carries a reference."
+msgstr "Autorisierungsanfragen werden direkt an den Server übermittelt (PAR); der Browser transportiert nur eine Referenz."
+
+msgid "Pushed authorization requests are disabled."
+msgstr "Pushed Authorization Requests (PAR) sind deaktiviert."
+
+msgid "Enable PAR to keep authorization request parameters out of the browser."
+msgstr "Aktivieren Sie PAR, damit die Parameter der Autorisierungsanfrage nicht über den Browser laufen."
+
+msgid "The server does not support pushed authorization requests."
+msgstr "Der Server unterstützt keine Pushed Authorization Requests (PAR)."
+
+msgid "Enable PAR (RFC 9126) at the authorization server if possible."
+msgstr "Aktivieren Sie nach Möglichkeit PAR (RFC 9126) am Autorisierungsserver."
+
+msgid "Pushed authorization requests are used if the server supports them."
+msgstr "Pushed Authorization Requests (PAR) werden verwendet, wenn der Server sie unterstützt."
+
+#, php-format
+msgid "The client authenticates with \"%s\"."
+msgstr "Der Client authentifiziert sich mit „%s“."
+
+msgid "Server-side applications are confidential clients: register a key and use private_key_jwt."
+msgstr "Serverseitige Anwendungen sind vertrauliche Clients: Registrieren Sie einen Schlüssel und verwenden Sie private_key_jwt."
+
+msgid "Use private_key_jwt: no shared secret has to be stored or transmitted."
+msgstr "Verwenden Sie private_key_jwt: Dann muss kein gemeinsames Geheimnis gespeichert oder übertragen werden."
+
+#, php-format
+msgid "Client assertions are signed with %s."
+msgstr "Client-Assertions werden mit %s signiert."
+
+#, php-format
+msgid "The client secret has only %s bytes."
+msgstr "Das Client-Secret hat nur %s Bytes."
+
+msgid "Use a randomly generated secret of at least 32 bytes."
+msgstr "Verwenden Sie ein zufällig erzeugtes Secret mit mindestens 32 Bytes."
+
+#, php-format
+msgid "The client key is an RSA key with %s bits."
+msgstr "Der Client-Schlüssel ist ein RSA-Schlüssel mit %s Bit."
+
+msgid "RSA keys of at least 3072 bits or elliptic curve keys are recommended beyond 2030."
+msgstr "Über 2030 hinaus werden RSA-Schlüssel mit mindestens 3072 Bit oder Schlüssel auf elliptischen Kurven empfohlen."
+
+#, php-format
+msgid "The client credentials cannot be resolved: %s"
+msgstr "Die Zugangsdaten des Clients können nicht aufgelöst werden: %s"
+
+msgid "Check the key and secret references."
+msgstr "Prüfen Sie die Verweise auf Schlüssel und Secret."
+
+#, php-format
+msgid "ID tokens are only accepted when signed with the registered algorithm %s."
+msgstr "ID-Tokens werden nur mit dem registrierten Algorithmus %s akzeptiert."
+
+#, php-format
+msgid "ID tokens may also be addressed to %s."
+msgstr "ID-Tokens dürfen auch an %s adressiert sein."
+
+msgid "Only trust additional audiences that are part of the same application."
+msgstr "Vertrauen Sie nur zusätzlichen Empfängern, die Teil derselben Anwendung sind."
+
+msgid "ID tokens must be encrypted to the client."
+msgstr "ID-Tokens müssen für den Client verschlüsselt sein."
+
+msgid "The provider can sign UserInfo responses."
+msgstr "Der Anbieter kann UserInfo-Antworten signieren."
+
+msgid "Register a signed UserInfo response (\"userinfo_signed_response_alg\") to protect the claims end to end."
+msgstr "Registrieren Sie signierte UserInfo-Antworten („userinfo_signed_response_alg“), um die Claims durchgängig zu schützen."
+
+msgid "or"
+msgstr "oder"
+
+msgid "Your account at the login provider does not have access to this site. Please contact the site administrator if you need access."
+msgstr "Ihr Konto beim Login-Anbieter hat keinen Zugang zu dieser Website. Wenden Sie sich an die Administration der Website, wenn Sie Zugang benötigen."
+
+msgid "Your account at the login provider is not linked to a user of this site. Please contact the site administrator."
+msgstr "Ihr Konto beim Login-Anbieter ist mit keinem Benutzer dieser Website verknüpft. Bitte wenden Sie sich an die Administration der Website."
+
+msgid "You are not allowed to sign in to this site."
+msgstr "Sie dürfen sich bei dieser Website nicht anmelden."
+
+msgid "No user account could be created for you. Please contact the site administrator."
+msgstr "Für Sie konnte kein Benutzerkonto angelegt werden. Bitte wenden Sie sich an die Administration der Website."
+
+msgid "The sign-in was cancelled."
+msgstr "Die Anmeldung wurde abgebrochen."
+
+msgid "The sign-in took too long or was started in another browser. Please try again."
+msgstr "Die Anmeldung hat zu lange gedauert oder wurde in einem anderen Browser begonnen. Bitte versuchen Sie es erneut."
+
+#, php-format
+msgid "Signing in with the login provider failed. Please try again. (%s)"
+msgstr "Die Anmeldung beim Login-Anbieter ist fehlgeschlagen. Bitte versuchen Sie es erneut. (%s)"
+
+msgid "Please sign in with your organisation’s login provider; signing in with a password is disabled for your account."
+msgstr "Bitte melden Sie sich über den Login-Anbieter Ihrer Organisation an; die Anmeldung mit Passwort ist für Ihr Konto deaktiviert."
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "This provider is defined in code and cannot be edited here."
+msgstr "Dieser Anbieter ist im Code definiert und kann hier nicht bearbeitet werden."
+
+msgid "URLs to register at the provider"
+msgstr "Beim Anbieter zu registrierende URLs"
+
+msgid "Register the redirect URI for the client at the provider; for logout also the post-logout redirect URI and the back-channel or front-channel logout URI, depending on what the provider supports."
+msgstr "Registrieren Sie die Redirect-URI für den Client beim Anbieter; für den Logout außerdem die Post-Logout-Redirect-URI sowie die Back- oder Front-Channel-Logout-URI (je nachdem, was der Anbieter unterstützt)."
+
+msgid "Connection and security"
+msgstr "Verbindung und Sicherheit"
+
+msgid "The provider cannot be used:"
+msgstr "Der Anbieter kann nicht verwendet werden:"
+
+msgid "Connected: the provider metadata is valid."
+msgstr "Verbunden: Die Metadaten des Anbieters sind gültig."
+
+#, php-format
+msgid "Grade %1$s (%2$d of 100 points)"
+msgstr "Note %1$s (%2$d von 100 Punkten)"
+
+msgid "Negotiated configuration"
+msgstr "Ausgehandelte Konfiguration"
+
+msgid "Client authentication"
+msgstr "Client-Authentifizierung"
+
+msgid "Pushed authorization requests (PAR)"
+msgstr "Pushed Authorization Requests (PAR)"
+
+msgid "PKCE"
+msgstr "PKCE"
+
+msgid "Issuer identification (RFC 9207)"
+msgstr "Issuer-Identifikation (RFC 9207)"
+
+msgid "Findings"
+msgstr "Befunde"
+
+msgid "Public client keys"
+msgstr "Öffentliche Client-Schlüssel"
+
+msgid "Register these keys (JWK Set) for the client at the provider:"
+msgstr "Registrieren Sie diese Schlüssel (JWK Set) für den Client beim Anbieter:"
+
+msgid "Endpoints"
+msgstr "Endpunkte"
+
+msgid "Back to the providers"
+msgstr "Zurück zu den Anbietern"
+
+msgid "The provider was saved."
+msgstr "Der Anbieter wurde gespeichert."
+
+msgid "The provider was deleted."
+msgstr "Der Anbieter wurde gelöscht."
+
+msgid "The settings were saved."
+msgstr "Die Einstellungen wurden gespeichert."
+
+msgid "The provider was not saved:"
+msgstr "Der Anbieter wurde nicht gespeichert:"
+
+msgid "Add provider"
+msgstr "Anbieter hinzufügen"
+
+#, php-format
+msgid "The provider \"%s\" is invalid and not offered:"
+msgstr "Der Anbieter „%s“ ist ungültig und wird nicht angeboten:"
+
+msgid "No login provider yet"
+msgstr "Noch kein Login-Anbieter"
+
+msgid "Add your identity provider to let users sign in with their account there."
+msgstr "Fügen Sie Ihren Identity Provider hinzu, damit sich Benutzer mit ihrem Konto dort anmelden können."
+
+msgid "Identifier"
+msgstr "Kennung"
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Test and assess"
+msgstr "Testen und bewerten"
+
+msgid "Code (read-only)"
+msgstr "Code (schreibgeschützt)"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "Providers can also be defined in code (constant OIDCAUTHENTICATION_CONFIG or the filter oidcauthentication_providers); they appear here read-only."
+msgstr "Anbieter können auch im Code definiert werden (Konstante OIDCAUTHENTICATION_CONFIG oder Filter oidcauthentication_providers); sie erscheinen hier schreibgeschützt."
+
+msgid "Password logins"
+msgstr "Anmeldung mit Passwort"
+
+msgid "Who may sign in with a password"
+msgstr "Wer sich mit Passwort anmelden darf"
+
+msgid "Everybody"
+msgstr "Alle"
+
+msgid "Users not linked to a login provider"
+msgstr "Benutzer, die mit keinem Login-Anbieter verknüpft sind"
+
+msgid "Users without the roles selected below"
+msgstr "Benutzer ohne die unten ausgewählten Rollen"
+
+msgid "Nobody: only login providers"
+msgstr "Niemand: nur über Login-Anbieter"
+
+msgid "Application passwords are not affected. In an emergency, define OIDCAUTHENTICATION_ALLOW_PASSWORD_LOGIN in wp-config.php to allow password logins again."
+msgstr "Anwendungspasswörter sind nicht betroffen. Im Notfall erlaubt die Konstante OIDCAUTHENTICATION_ALLOW_PASSWORD_LOGIN in der wp-config.php die Anmeldung mit Passwort wieder."
+
+msgid "Roles that must use a login provider"
+msgstr "Rollen, die einen Login-Anbieter verwenden müssen"
+
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+msgid "Choose a preset. The form is filled with secure defaults; the best options are negotiated from the provider's metadata automatically."
+msgstr "Wählen Sie eine Vorlage. Das Formular wird mit sicheren Standardwerten gefüllt; die besten Optionen werden automatisch aus den Metadaten des Anbieters ausgehandelt."
+
+msgid "Issuer:"
+msgstr "Issuer:"
+
+msgid "Use preset"
+msgstr "Vorlage verwenden"
+
+msgid "Documentation"
+msgstr "Dokumentation"
+
+msgid "A value is stored. Leave the field empty to keep it."
+msgstr "Ein Wert ist gespeichert. Lassen Sie das Feld leer, um ihn zu behalten."
+
+msgid "Edit provider"
+msgstr "Anbieter bearbeiten"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Product"
+msgstr "Produkt"
+
+msgid "Selects the icon; the protocol is always standard OpenID Connect."
+msgstr "Bestimmt das Symbol; das Protokoll ist immer Standard-OpenID-Connect."
+
+msgid "Lower-case letters, digits, \"-\" and \"_\". It is part of the redirect URI and cannot be changed later."
+msgstr "Kleinbuchstaben, Ziffern, „-“ und „_“. Sie ist Teil der Redirect-URI und kann später nicht geändert werden."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Button label"
+msgstr "Beschriftung des Buttons"
+
+msgid "Availability"
+msgstr "Verfügbarkeit"
+
+msgid "Show a button on the login page"
+msgstr "Button auf der Anmeldeseite anzeigen"
+
+msgid "Logging out of WordPress also ends the session at the provider"
+msgstr "Die Abmeldung bei WordPress beendet auch die Sitzung beim Anbieter"
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "The metadata is discovered from {issuer}/.well-known/openid-configuration."
+msgstr "Die Metadaten werden von {issuer}/.well-known/openid-configuration abgerufen."
+
+msgid "Client ID"
+msgstr "Client-ID"
+
+msgid "Automatic (strongest supported method)"
+msgstr "Automatisch (stärkste unterstützte Methode)"
+
+msgid "None (public client)"
+msgstr "Keine (öffentlicher Client)"
+
+msgid "Client secret"
+msgstr "Client-Secret"
+
+msgid "Stored encrypted. References such as env://OIDC_CLIENT_SECRET or file:///run/secrets/oidc are stored as they are."
+msgstr "Wird verschlüsselt gespeichert. Verweise wie env://OIDC_CLIENT_SECRET oder file:///run/secrets/oidc werden unverändert gespeichert."
+
+msgid "Client private key"
+msgstr "Privater Client-Schlüssel"
+
+msgid "A file reference, or the key itself (PEM or JWK), which is stored encrypted. The public key to register is shown after saving."
+msgstr "Ein Dateiverweis oder der Schlüssel selbst (PEM oder JWK), der verschlüsselt gespeichert wird. Der zu registrierende öffentliche Schlüssel wird nach dem Speichern angezeigt."
+
+msgid "Key passphrase"
+msgstr "Passphrase des Schlüssels"
+
+msgid "Client certificate (mutual TLS)"
+msgstr "Client-Zertifikat (Mutual TLS)"
+
+msgid "Certificate file"
+msgstr "Zertifikatsdatei"
+
+msgid "Key file"
+msgstr "Schlüsseldatei"
+
+msgid "WordPress presents the certificate to the provider (requires the cURL extension)."
+msgstr "WordPress legt das Zertifikat beim Anbieter vor (erfordert die cURL-Erweiterung)."
+
+msgid "Scopes"
+msgstr "Scopes"
+
+msgid "In addition to \"openid\", e.g. \"profile email\"."
+msgstr "Zusätzlich zu „openid“, z. B. „profile email“."
+
+msgid "Security"
+msgstr "Sicherheit"
+
+msgid "Security profiles"
+msgstr "Sicherheitsprofile"
+
+msgid "OAuth 2.1"
+msgstr "OAuth 2.1"
+
+msgid "FAPI 2.0 Security Profile (PAR, private_key_jwt or mutual TLS, sender-constrained tokens)"
+msgstr "FAPI 2.0 Security Profile (PAR, private_key_jwt oder Mutual TLS, an den Absender gebundene Tokens)"
+
+msgid "Legacy, for providers that cannot meet current best practice (not recommended)"
+msgstr "Legacy, für Anbieter, die aktuelle Best Practices nicht erfüllen (nicht empfohlen)"
+
+msgid "The baseline (OAuth 2.0 Security Best Current Practice) is always active."
+msgstr "Das Basisprofil (OAuth 2.0 Security Best Current Practice) ist immer aktiv."
+
+msgid "Pushed authorization requests"
+msgstr "Pushed Authorization Requests"
+
+msgid "Use them if the provider supports them (recommended)"
+msgstr "Verwenden, wenn der Anbieter sie unterstützt (empfohlen)"
+
+msgid "Signed request objects"
+msgstr "Signierte Request-Objekte"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Signed"
+msgstr "Signiert"
+
+msgid "Signed, by reference"
+msgstr "Signiert, per Referenz"
+
+msgid "Sender-constrained tokens"
+msgstr "An den Absender gebundene Tokens"
+
+msgid "DPoP, required (the provider must support it)"
+msgstr "DPoP, erforderlich (der Anbieter muss es unterstützen)"
+
+msgid "DPoP, when the provider supports it"
+msgstr "DPoP, wenn der Anbieter es unterstützt"
+
+msgid "Mutual TLS (client certificate)"
+msgstr "Mutual TLS (Client-Zertifikat)"
+
+msgid "Binds the tokens to WordPress, so stolen tokens are useless."
+msgstr "Bindet die Tokens an WordPress, sodass gestohlene Tokens nutzlos sind."
+
+msgid "Users"
+msgstr "Benutzer"
+
+msgid "Access conditions"
+msgstr "Zugangsbedingungen"
+
+msgid "Only users whose claims meet these conditions may sign in; empty: every user of the provider. One condition per line: \"claim = value\"; \"claim = *\" requires the claim to be present."
+msgstr "Nur Benutzer, deren Claims diese Bedingungen erfüllen, dürfen sich anmelden; leer: jeder Benutzer des Anbieters. Eine Bedingung pro Zeile: „Claim = Wert“; „Claim = *“ verlangt, dass der Claim vorhanden ist."
+
+msgid "At least one condition"
+msgstr "Mindestens eine Bedingung"
+
+msgid "All conditions"
+msgstr "Alle Bedingungen"
+
+msgid "Link existing users, create new ones"
+msgstr "Bestehende verknüpfen, neue anlegen"
+
+msgid "Always create new users"
+msgstr "Immer neue Benutzer anlegen"
+
+msgid "Only existing users"
+msgstr "Nur bestehende Benutzer"
+
+msgid "Link existing users by verified e-mail address"
+msgstr "Bestehende Benutzer über verifizierte E-Mail-Adresse verknüpfen"
+
+msgid "Only enable this if the provider verifies e-mail addresses reliably: whoever controls the address there gets access to the WordPress user."
+msgstr "Nur aktivieren, wenn der Anbieter E-Mail-Adressen zuverlässig verifiziert: Wer die Adresse dort kontrolliert, erhält Zugriff auf den WordPress-Benutzer."
+
+msgid "Role of new users"
+msgstr "Rolle neuer Benutzer"
+
+msgid "Default role of the site"
+msgstr "Standardrolle der Website"
+
+msgid "Role mapping"
+msgstr "Rollen-Zuordnung"
+
+msgid "One rule per line: \"claim = value => role\"."
+msgstr "Eine Regel pro Zeile: „Claim = Wert => Rolle“."
+
+msgid "Remove mapped roles the user no longer has at the provider"
+msgstr "Zugeordnete Rollen entfernen, die der Benutzer beim Anbieter nicht mehr hat"
+
+msgid "Field mapping"
+msgstr "Feld-Zuordnung"
+
+msgid "One line per field: \"field = claim\"; empty: e-mail address and names from the standard claims. Fields: email, first_name, last_name, display_name, nickname, url, description, locale, and user meta as \"meta.<key>\"."
+msgstr "Eine Zeile pro Feld: „Feld = Claim“; leer: E-Mail-Adresse und Namen aus den Standard-Claims. Felder: email, first_name, last_name, display_name, nickname, url, description, locale sowie Benutzer-Metadaten als „meta.<Schlüssel>“."
+
+msgid "Save provider"
+msgstr "Anbieter speichern"
+
+msgid "Delete this provider? Users linked to it can no longer sign in with it."
+msgstr "Diesen Anbieter löschen? Damit verknüpfte Benutzer können sich darüber nicht mehr anmelden."
+
+msgid "Delete provider"
+msgstr "Anbieter löschen"
+
+msgid "OpenID Connect Authentication is incomplete: its dependencies are missing. Install the release archive or run \"composer install\"."
+msgstr "OpenID Connect Authentication ist unvollständig: Die Abhängigkeiten fehlen. Installieren Sie das Release-Archiv oder führen Sie „composer install“ aus."

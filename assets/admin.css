@@ -1,0 +1,97 @@
+/* Settings › OpenID Connect */
+.oidcauthentication-admin .oidcauthentication-icon {
+	vertical-align: middle;
+	margin-right: 6px;
+}
+
+.oidcauthentication-presets {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+	margin: 16px 0;
+}
+
+.oidcauthentication-preset {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.oidcauthentication-preset h2 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+}
+
+.oidcauthentication-preset p:last-child {
+	margin-top: auto;
+}
+
+.oidcauthentication-empty {
+	padding: 24px;
+	border: 1px dashed #c3c4c7;
+	background: #fff;
+	text-align: center;
+}
+
+.oidcauthentication-badge,
+.oidcauthentication-grade {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.oidcauthentication-grade {
+	padding: 4px 10px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.oidcauthentication-badge--success,
+.oidcauthentication-grade--success {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.oidcauthentication-badge--info,
+.oidcauthentication-grade--info {
+	background: #f0f6fc;
+	color: #0a4b78;
+}
+
+.oidcauthentication-badge--warning,
+.oidcauthentication-grade--warning {
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.oidcauthentication-badge--error,
+.oidcauthentication-grade--error {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.oidcauthentication-rating {
+	width: 110px;
+}
+
+.oidcauthentication-urls th {
+	width: 220px;
+}
+
+.oidcauthentication-delete {
+	margin-top: -8px;
+}
+
+.oidcauthentication-hidden {
+	display: none;
+}
