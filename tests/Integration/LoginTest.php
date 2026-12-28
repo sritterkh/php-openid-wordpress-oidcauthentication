@@ -136,6 +136,22 @@ final class LoginTest extends IntegrationTestCase
     }
 
     #[Test]
+    public function accessConditionsDecideWhoMaySignIn(): void
+    {
+        $this->configureProviders(['company' => self::providerConfig(['provisioning' => ['access' => [['claim' => 'groups', 'value' => 'members']]]])]);
+        $this->login('company');
+        $userId = get_current_user_id();
+        self::assertGreaterThan(0, $userId, 'alice is a member');
+
+        wp_set_current_user(0);
+        $this->provider->addUser('alice', ['email' => 'alice@example.org', 'email_verified' => true, 'preferred_username' => 'alice', 'groups' => ['guests']]);
+        $response = $this->login('company');
+
+        self::assertStringContainsString('oidcauthentication_error=access_denied', $response->getHeaderLine('Location'), 'linked users are refused as well');
+        self::assertSame(0, get_current_user_id());
+    }
+
+    #[Test]
     public function filtersCanRefuseLogins(): void
     {
         $this->configureProviders(['company' => self::providerConfig()]);

@@ -129,6 +129,7 @@ final class LoginForm
     public static function message(string $code): string
     {
         return match ($code) {
+            ProvisioningException::ACCESS_DENIED => __('Your account at the login provider does not have access to this site. Please contact the site administrator if you need access.', 'oidcauthentication'),
             ProvisioningException::USER_NOT_LINKED => __('Your account at the login provider is not linked to a user of this site. Please contact the site administrator.', 'oidcauthentication'),
             ProvisioningException::USER_NOT_ALLOWED => __('You are not allowed to sign in to this site.', 'oidcauthentication'),
             ProvisioningException::USER_NOT_CREATED => __('No user account could be created for you. Please contact the site administrator.', 'oidcauthentication'),

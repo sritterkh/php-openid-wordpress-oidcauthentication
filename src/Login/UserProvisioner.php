@@ -39,6 +39,11 @@ final class UserProvisioner
         $claims = $result->claims()->all();
         $now = $this->clock->now()->getTimestamp();
 
+        // Checked at every login, before a user is looked up: linked users who no longer meet them are refused too.
+        if (!$options->access->allows($claims)) {
+            throw new ProvisioningException(ProvisioningException::ACCESS_DENIED, 'The claims do not meet the access conditions of the provider.');
+        }
+
         $userId = $this->identities->findUserId($issuer, $subject);
         $user = $userId !== null ? get_userdata($userId) : false;
         if ($user instanceof WP_User) {

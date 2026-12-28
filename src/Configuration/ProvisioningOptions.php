@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 
+use Sritterkh\IntegrationKit\Access\AccessRules;
 use Sritterkh\OAuth\Exception\ConfigurationException;
 
 /**
@@ -43,6 +44,7 @@ final class ProvisioningOptions
         public readonly array $roleMapping = [],
         public readonly bool $synchronizeRoles = false,
         public readonly string $usernameClaim = 'preferred_username',
+        public readonly AccessRules $access = new AccessRules(),
     ) {
         foreach (array_keys($claimMapping) as $field) {
             if (!self::isMappableField($field)) {
@@ -117,11 +119,12 @@ final class ProvisioningOptions
             $rules,
             $roleSync === 'sync',
             \is_string($config['username_claim'] ?? null) && $config['username_claim'] !== '' ? $config['username_claim'] : 'preferred_username',
+            AccessRules::fromArray($config['access'] ?? null, 'provisioning.access'),
         );
     }
 
     /**
-     * @return array{mode: string, link_by_verified_email: bool, default_role: string|null, claim_mapping: array<string, string>, role_mapping: list<array{claim: string, value: string, role: string}>, role_sync: string, username_claim: string}
+     * @return array{mode: string, link_by_verified_email: bool, default_role: string|null, claim_mapping: array<string, string>, role_mapping: list<array{claim: string, value: string, role: string}>, role_sync: string, username_claim: string, access: array{match: string, rules: list<array{claim: string, value: string}>}}
      */
     public function toArray(): array
     {
@@ -133,6 +136,10 @@ final class ProvisioningOptions
             'role_mapping' => array_map(static fn(RoleMappingRule $rule): array => ['claim' => $rule->claim, 'value' => $rule->value, 'role' => $rule->role], $this->roleMapping),
             'role_sync' => $this->synchronizeRoles ? 'sync' : 'add',
             'username_claim' => $this->usernameClaim,
+            'access' => [
+                'match' => $this->access->match,
+                'rules' => array_map(static fn($condition): array => ['claim' => $condition->claim, 'value' => $condition->value], $this->access->conditions),
+            ],
         ];
     }
 }
