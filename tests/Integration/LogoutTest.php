@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Tests\Integration;
 
-use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use Sritterkh\WordPressOidcAuthentication\Http\EndpointController;
@@ -97,7 +96,7 @@ final class LogoutTest extends IntegrationTestCase
         $this->login('company');
         $_COOKIE[self::loggedInCookieName()] = $this->loggedInCookies[0][0];
 
-        $response = Plugin::instance()->providerLogout()->start(new ServerRequest('GET', 'https://example.org/wp-login.php?action=logout')->withQueryParams(['_wpnonce' => wp_create_nonce('log-out'), 'redirect_to' => '/goodbye/']));
+        $response = Plugin::instance()->providerLogout()->start(self::serverRequest('GET', '/wp-login.php', ['action' => 'logout', '_wpnonce' => wp_create_nonce('log-out'), 'redirect_to' => '/goodbye/']));
 
         self::assertNotNull($response);
         self::assertSame(0, get_current_user_id());
@@ -122,8 +121,8 @@ final class LogoutTest extends IntegrationTestCase
         $_COOKIE[self::loggedInCookieName()] = $this->loggedInCookies[0][0];
         $logout = Plugin::instance()->providerLogout();
 
-        self::assertNull($logout->start(new ServerRequest('GET', '/')->withQueryParams(['_wpnonce' => 'invalid'])));
-        self::assertNull($logout->start(new ServerRequest('GET', '/')->withQueryParams(['_wpnonce' => wp_create_nonce('log-out')])));
+        self::assertNull($logout->start(self::serverRequest('GET', '/', ['_wpnonce' => 'invalid'])));
+        self::assertNull($logout->start(self::serverRequest('GET', '/', ['_wpnonce' => wp_create_nonce('log-out')])));
         self::assertGreaterThan(0, get_current_user_id());
     }
 

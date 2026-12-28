@@ -16,6 +16,16 @@ $vendor = dirname($autoload);
 $wordpress = $vendor . '/roots/wordpress-no-content/';
 $sqlite = $vendor . '/wordpress/sqlite-database-integration';
 $plugin = dirname(__DIR__, 2);
+// OIDCAUTHENTICATION_PLUGIN_DIR runs the tests against an unpacked release archive: its scoped autoloader is prepended,
+// so the plugin classes come from the archive.
+$release = getenv('OIDCAUTHENTICATION_PLUGIN_DIR');
+if (is_string($release) && $release !== '') {
+    $plugin = realpath($release);
+    if ($plugin === false) {
+        throw new RuntimeException('The release directory does not exist: ' . $release);
+    }
+    require $plugin . '/vendor/autoload.php';
+}
 
 $directory = sys_get_temp_dir() . '/oidcauthentication-wordpress-' . getmypid();
 @mkdir($directory . '/content/mu-plugins', 0o777, true);

@@ -4,21 +4,29 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Tests\Integration;
 
-use Nyholm\Psr7\ServerRequest;
+use DateTimeImmutable;
+use Nyholm\Psr7\Request;
+use Nyholm\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Sritterkh\OAuth\Http\Environment;
+use Sritterkh\OAuthTestKit\Clock\FrozenClock;
 use Sritterkh\OAuthTestKit\Provider\FakeOpenIdProvider;
 use Sritterkh\OAuthTestKit\TestEnvironment;
 use Sritterkh\WordPressOidcAuthentication\Configuration\ProviderRepository;
 use Sritterkh\WordPressOidcAuthentication\Http\CookieTransactionStore;
+use Sritterkh\WordPressOidcAuthentication\Http\ServerRequestFactory;
 use Sritterkh\WordPressOidcAuthentication\Plugin;
 use wpdb;
 
 /**
  * Runs every test in a database transaction of the WordPress installed by the bootstrap, with a fake OpenID
  * Provider as HTTP client of the plugin.
+ *
+ * Against a release archive (OIDCAUTHENTICATION_PLUGIN_DIR), the plugin uses its scoped copies of the libraries: the
+ * provider is reached through the HTTP API of WordPress, and requests are created by the plugin from the
+ * superglobals, as in production.
  */
 abstract class IntegrationTestCase extends TestCase
 {
@@ -34,7 +42,7 @@ abstract class IntegrationTestCase extends TestCase
         self::database()->query('START TRANSACTION');
         wp_cache_flush();
 
-        $this->provider = new FakeOpenIdProvider('https://op.test')
+        $this->provider = new FakeOpenIdProvider('https://op.test', self::isRelease() ? new FrozenClock(new DateTimeImmutable()) : null)
             ->addUser('alice', [
                 'email' => 'alice@example.org',
                 'email_verified' => true,
@@ -44,8 +52,12 @@ abstract class IntegrationTestCase extends TestCase
                 'preferred_username' => 'alice',
                 'groups' => ['members'],
             ]);
-        $environment = new TestEnvironment($this->provider, $this->provider->clock)->environment;
-        add_filter('oidcauthentication_environment', static fn(): Environment => $environment);
+        if (self::isRelease()) {
+            add_filter('pre_http_request', $this->sendToProvider(...), 10, 3);
+        } else {
+            $environment = new TestEnvironment($this->provider, $this->provider->clock)->environment;
+            add_filter('oidcauthentication_environment', static fn(): Environment => $environment);
+        }
         add_action('set_logged_in_cookie', function (string $cookie, int $expire, int $expiration, int $userId): void {
             $this->loggedInCookies[] = [$cookie, $userId];
         }, 10, 4);
@@ -56,6 +68,7 @@ abstract class IntegrationTestCase extends TestCase
     {
         self::database()->query('ROLLBACK');
         remove_all_filters('oidcauthentication_environment');
+        remove_all_filters('pre_http_request');
         remove_all_filters('oidcauthentication_authenticate');
         remove_all_actions('set_logged_in_cookie');
         wp_set_current_user(0);
@@ -104,12 +117,10 @@ abstract class IntegrationTestCase extends TestCase
      */
     protected function endpoint(string $endpoint, array $query, array $cookies = [], ?array $body = null): ResponseInterface
     {
-        $request = new ServerRequest($body === null ? 'GET' : 'POST', 'https://example.org/wp-login.php?' . http_build_query($query))
-            ->withQueryParams($query)
-            ->withCookieParams($cookies)
-            ->withParsedBody($body);
+        $response = Plugin::instance()->endpointController()->handle($endpoint, self::serverRequest($body === null ? 'GET' : 'POST', '/wp-login.php', $query, $cookies, $body));
 
-        return Plugin::instance()->endpointController()->handle($endpoint, $request);
+        // A copy, as the response of a release archive implements the scoped interfaces.
+        return new Response($response->getStatusCode(), $response->getHeaders(), (string) $response->getBody());
     }
 
     /**
@@ -157,8 +168,59 @@ abstract class IntegrationTestCase extends TestCase
         return $wpdb;
     }
 
-    protected static function request(): ServerRequestInterface
+    protected static function isRelease(): bool
     {
-        return new ServerRequest('GET', 'https://example.org/');
+        return \is_string(getenv('OIDCAUTHENTICATION_PLUGIN_DIR')) && getenv('OIDCAUTHENTICATION_PLUGIN_DIR') !== '';
+    }
+
+    /**
+     * The request as the plugin creates it from the superglobals.
+     *
+     * @param array<string, string>      $query
+     * @param array<string, string>      $cookies
+     * @param array<string, string>|null $body
+     *
+     * @return ServerRequestInterface not declared natively: of a release archive, it implements the scoped interface
+     */
+    protected static function serverRequest(string $method, string $path, array $query = [], array $cookies = [], ?array $body = null): mixed
+    {
+        $saved = [$_GET, $_POST, $_COOKIE, $_SERVER];
+        $_GET = wp_slash($query);
+        $_POST = $body === null ? [] : wp_slash($body);
+        $_COOKIE = wp_slash($cookies);
+        $_SERVER['REQUEST_METHOD'] = $method;
+        $_SERVER['REQUEST_URI'] = $path . ($query === [] ? '' : '?' . http_build_query($query));
+        try {
+            return ServerRequestFactory::fromGlobals();
+        } finally {
+            [$_GET, $_POST, $_COOKIE, $_SERVER] = $saved;
+        }
+    }
+
+    /**
+     * Passes the requests of the plugin to the provider (filter pre_http_request).
+     *
+     * @param false|array<string, mixed> $response
+     * @param array<string, mixed>       $arguments
+     *
+     * @return false|array<string, mixed>
+     */
+    private function sendToProvider(false|array $response, array $arguments, string $url): false|array
+    {
+        if (!str_starts_with($url, $this->provider->issuer . '/')) {
+            return $response;
+        }
+        $headers = \is_array($arguments['headers'] ?? null) ? $arguments['headers'] : [];
+        $body = \is_string($arguments['body'] ?? null) ? $arguments['body'] : null;
+        $method = \is_string($arguments['method'] ?? null) ? $arguments['method'] : 'GET';
+        $answer = $this->provider->sendRequest(new Request($method, $url, $headers, $body));
+
+        return [
+            'headers' => array_map(static fn(array $values): string => implode(', ', $values), $answer->getHeaders()),
+            'body' => (string) $answer->getBody(),
+            'response' => ['code' => $answer->getStatusCode(), 'message' => $answer->getReasonPhrase()],
+            'cookies' => [],
+            'filename' => null,
+        ];
     }
 }

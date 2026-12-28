@@ -22,5 +22,7 @@ All notable changes to this plugin are documented in this file. The format follo
 - Access conditions on claims (`provisioning.access`).
 - Linked identities in the user profile for administrators, with manual linking and unlinking.
 - English and German translations.
+- Release archive with scoped dependencies (PHP-Scoper) for installations without Composer, tested by the
+  integration tests.
 - Endpoints as actions of `wp-login.php`: no rewrite rules, works with every permalink setting.
 - Integration tests against a real WordPress on SQLite with an in-process OpenID Provider.

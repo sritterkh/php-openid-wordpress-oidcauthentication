@@ -7,6 +7,7 @@ namespace Sritterkh\WordPressOidcAuthentication\Tests\Integration;
 use DateInterval;
 use Nyholm\Psr7\Request;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Client\NetworkExceptionInterface;
 use RuntimeException;
@@ -36,6 +37,7 @@ final class EnvironmentTest extends IntegrationTestCase
     }
 
     #[Test]
+    #[Group('library-types')]
     public function theHttpClientUsesTheHttpApiOfWordPress(): void
     {
         $seen = [];
@@ -58,6 +60,7 @@ final class EnvironmentTest extends IntegrationTestCase
     }
 
     #[Test]
+    #[Group('library-types')]
     public function clientCertificatesAreSentForMutualTls(): void
     {
         $seen = [];
@@ -80,6 +83,7 @@ final class EnvironmentTest extends IntegrationTestCase
     }
 
     #[Test]
+    #[Group('library-types')]
     public function transportErrorsAreNetworkExceptions(): void
     {
         add_filter('pre_http_request', static fn(): WP_Error => new WP_Error('http_request_failed', 'Connection refused'));
@@ -110,6 +114,7 @@ final class EnvironmentTest extends IntegrationTestCase
     }
 
     #[Test]
+    #[Group('library-types')]
     public function encryptedSecretsAndKeysAreResolved(): void
     {
         $encryption = new SecretEncryption();

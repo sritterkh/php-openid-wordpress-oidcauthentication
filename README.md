@@ -23,7 +23,18 @@ Part of [php-openid](https://github.com/sritterkh/php-openid). Plugin slug and t
 composer require sritterkh/wordpress-oidcauthentication
 ```
 
-Release archives with a scoped `vendor/` directory for installations without Composer will follow.
+Without Composer, install the release archive `oidcauthentication-<version>.zip` (*Plugins › Add New › Upload
+Plugin*). Its dependencies are scoped into the namespace `OidcAuthenticationVendor` with
+[PHP-Scoper](https://github.com/humbug/php-scoper), so other plugins can use other versions of them. Build it from the
+monorepository with:
+
+```bash
+packages/wordpress-oidcauthentication/.build/build-release.sh 1.0.0
+```
+
+The workflow *WordPress release archive* builds the archive on every change and runs the integration tests against
+it (`OIDCAUTHENTICATION_PLUGIN_DIR=<unpacked archive> vendor/bin/phpunit -c phpunit.integration.xml.dist
+--exclude-group library-types`).
 
 ## Settings
 

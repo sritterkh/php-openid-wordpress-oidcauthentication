@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Builds the release archive of the plugin for installations without Composer: the plugin with a scoped vendor
+# directory (PHP-Scoper), so its dependencies cannot conflict with other plugins.
+#
+#   packages/wordpress-oidcauthentication/.build/build-release.sh <version> [output directory]
+#
+# The libraries of the monorepository are taken from the working tree (path repositories) with the given version.
+set -euo pipefail
+
+version=${1:?"Usage: $0 <version> [output directory]"}
+build=$(cd "$(dirname "$0")" && pwd)
+plugin=$(dirname "$build")
+root=$(cd "$plugin/../.." && pwd)
+output=$(mkdir -p "${2:-$plugin/dist}" && cd "${2:-$plugin/dist}" && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+composer install --working-dir="$build/tools" --no-interaction --no-progress --quiet
+
+# 1. The plugin files and its dependencies, without development files.
+mkdir -p "$work/source"
+for file in oidcauthentication.php uninstall.php readme.txt LICENSE CHANGELOG.md README.md composer.json src templates assets languages; do
+    cp -R "$plugin/$file" "$work/source/"
+done
+sed -i.bak "s/^ \* Version: .*/ * Version:           $version/" "$work/source/oidcauthentication.php" && rm "$work/source/oidcauthentication.php.bak"
+php -r '
+    [$file, $root, $version] = array_slice($argv, 1);
+    $composer = json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+    $packages = [];
+    foreach (glob($root . "/packages/*/composer.json") as $manifest) {
+        $packages[json_decode(file_get_contents($manifest), true)["name"]] = $version;
+    }
+    unset($composer["require-dev"], $composer["autoload-dev"]);
+    $composer["version"] = $version;
+    // Development builds of the libraries for versions such as 1.1.0-dev.
+    $composer["minimum-stability"] = "dev";
+    $composer["prefer-stable"] = true;
+    $composer["repositories"] = [["type" => "path", "url" => $root . "/packages/*", "options" => ["symlink" => false, "versions" => $packages]]];
+    // PHP 8.4 provides what these polyfills add.
+    $composer["replace"] = ["symfony/polyfill-ctype" => "*", "symfony/polyfill-mbstring" => "*", "symfony/polyfill-php80" => "*", "symfony/polyfill-php81" => "*", "symfony/polyfill-php83" => "*", "symfony/polyfill-php84" => "*"];
+    $composer["require"]["ext-ctype"] = "*";
+    $composer["require"]["ext-mbstring"] = "*";
+    $composer["config"] = ["sort-packages" => true, "platform" => ["php" => "8.4.0"]];
+    file_put_contents($file, json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
+' "$work/source/composer.json" "$root" "$version"
+COMPOSER_ROOT_VERSION=$version composer install --working-dir="$work/source" --no-dev --no-interaction --no-progress --quiet --no-plugins --no-scripts
+
+# 2. Scoping, then an authoritative class map of the scoped code.
+(cd "$work/source" && php "$build/tools/vendor/bin/php-scoper" add-prefix --config="$build/scoper.inc.php" --output-dir="$work/scoped" --no-interaction --quiet --force)
+composer dump-autoload --working-dir="$work/scoped" --classmap-authoritative --no-dev --no-interaction --quiet --no-plugins --no-scripts
+for file in readme.txt LICENSE CHANGELOG.md README.md assets languages; do
+    cp -R "$work/source/$file" "$work/scoped/"
+done
+rm -f "$work/scoped/composer.json" "$work/scoped/composer.lock" "$work/scoped/vendor/composer/installed.json" "$work/scoped/vendor/composer/installed.php" "$work/scoped/vendor/composer/InstalledVersions.php"
+
+# 3. The archive: one folder named after the plugin slug, as WordPress expects.
+mv "$work/scoped" "$work/oidcauthentication"
+archive="$output/oidcauthentication-$version.zip"
+rm -f "$archive"
+(cd "$work" && find oidcauthentication -exec touch -t 202601010000 {} + && find oidcauthentication -type f | LC_ALL=C sort | zip -qX "$archive" -@)
+echo "$archive"
