@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this plugin are documented in this file. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the plugin adheres to [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- OpenID Connect login on the login page (`wp-login.php`), with the shortcode `[oidcauthentication_login]`, several
+  providers, and presets for Bare.ID, Keycloak, Microsoft Entra ID, AD FS, Google, Auth0 and generic providers.
+- Providers maintained in the settings or defined in code (`OIDCAUTHENTICATION_CONFIG`, filter
+  `oidcauthentication_providers`), using the array schema of `sritterkh/openid-connect`: security profiles
+  (OAuth 2.1, FAPI 2.0), PAR, signed request objects (also by reference), DPoP and mutual TLS.
+- User provisioning: create and/or link users (issuer + subject, optionally by verified e-mail address), claim mapping
+  to profile fields and user meta, role mapping with synchronisation.
+- Single logout: RP-initiated logout, back- and front-channel logout for all kinds of requests.
+- Password logins can be disabled for linked users, for roles or for everybody, with a break-glass constant.
+- Endpoints as actions of `wp-login.php`: no rewrite rules, works with every permalink setting.
+- Integration tests against a real WordPress on SQLite with an in-process OpenID Provider.

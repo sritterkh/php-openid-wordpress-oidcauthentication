@@ -1,0 +1,72 @@
+{
+    "name": "sritterkh/wordpress-oidcauthentication",
+    "description": "OpenID Connect login for WordPress: secure by default, pushed authorization requests, security profiles, several providers, user provisioning and single logout.",
+    "license": "MIT",
+    "type": "wordpress-plugin",
+    "keywords": [
+        "wordpress",
+        "plugin",
+        "openid-connect",
+        "oidc",
+        "oauth2",
+        "sso",
+        "login",
+        "keycloak",
+        "entra-id"
+    ],
+    "authors": [
+        {
+            "name": "php-oauth-oidc contributors",
+            "homepage": "https://github.com/sritterkh/php-oauth-oidc/graphs/contributors"
+        }
+    ],
+    "homepage": "https://github.com/sritterkh/php-oauth-oidc",
+    "support": {
+        "issues": "https://github.com/sritterkh/php-oauth-oidc/issues",
+        "source": "https://github.com/sritterkh/php-oauth-oidc",
+        "security": "https://github.com/sritterkh/php-oauth-oidc/security/policy"
+    },
+    "require": {
+        "php": ">=8.4",
+        "ext-sodium": "*",
+        "nyholm/psr7": "^1.8.2",
+        "sritterkh/jose-web-token": "self.version",
+        "sritterkh/oauth-client": "self.version",
+        "sritterkh/openid-connect": "self.version",
+        "symfony/yaml": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5 || ^13.5",
+        "roots/wordpress-no-content": "^7.2",
+        "sritterkh/oauth-test-kit": "self.version",
+        "wordpress/sqlite-database-integration": "3.2.1"
+    },
+    "repositories": [
+        {
+            "type": "package",
+            "package": {
+                "name": "wordpress/sqlite-database-integration",
+                "version": "3.2.1",
+                "type": "wordpress-plugin",
+                "dist": {
+                    "type": "zip",
+                    "url": "https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.1.zip"
+                }
+            }
+        }
+    ],
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "Sritterkh\\WordPressOidcAuthentication\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sritterkh\\WordPressOidcAuthentication\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

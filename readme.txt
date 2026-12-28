@@ -1,0 +1,28 @@
+=== OpenID Connect Authentication ===
+Contributors: sritterkh
+Tags: openid connect, oidc, sso, login, keycloak
+Requires at least: 6.8
+Tested up to: 7.2
+Requires PHP: 8.4
+Stable tag: trunk
+License: MIT
+License URI: https://opensource.org/license/mit
+
+OpenID Connect login for WordPress: secure by default, with pushed authorization requests, security profiles, several providers, user provisioning and single logout.
+
+== Description ==
+
+Sign in to WordPress with any OpenID Provider: Keycloak, Bare.ID, Microsoft Entra ID, AD FS, Google, Auth0 and others.
+
+* Secure by default: PKCE, issuer identification (RFC 9207), pushed authorization requests, complete ID token validation; optional OAuth 2.1 and FAPI 2.0 profiles, signed request objects, DPoP and mutual TLS.
+* Several providers, configured in code; a settings page will follow.
+* Users are created and/or linked, profile fields and roles are mapped from claims.
+* Single logout: RP-initiated, back-channel and front-channel logout.
+* Password logins can be disabled for linked users, for roles or for everybody.
+
+The plugin is under development and not yet released.
+
+== Changelog ==
+
+= Unreleased =
+* First version.

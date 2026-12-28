@@ -1,0 +1,131 @@
+# OpenID Connect Authentication for WordPress
+
+**OpenID Connect login for WordPress — secure by default, with pushed authorization requests, security profiles,
+several providers, user provisioning and single logout.**
+
+[![CI](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml)
+[![WordPress](https://img.shields.io/badge/WordPress-6.8%20%E2%80%93%207.2-blue.svg?logo=wordpress)](https://wordpress.org/)
+[![PHP](https://img.shields.io/badge/PHP-%E2%89%A5%208.4-777bb4.svg?logo=php)](https://www.php.net/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+Part of [php-oauth-oidc](https://github.com/sritterkh/php-oauth-oidc). Plugin slug and text domain: `oidcauthentication`.
+
+> [!WARNING]
+> Under development, not yet released. The settings page in the WordPress admin is still missing; providers are
+> configured in code for now.
+
+> [!NOTE]
+> This is a read-only split of the php-oauth-oidc monorepository. Please open issues and pull requests
+> [there](https://github.com/sritterkh/php-oauth-oidc).
+
+## Installation
+
+```bash
+composer require sritterkh/wordpress-oidcauthentication
+```
+
+Release archives with a scoped `vendor/` directory for installations without Composer will follow.
+
+## Providers as code
+
+In `wp-config.php`:
+
+```php
+define('OIDCAUTHENTICATION_CONFIG', '/var/www/config/oidcauthentication.yaml');
+```
+
+```yaml
+providers:
+  company:
+    type: keycloak
+    title: Company login
+    button_label: Sign in with your company account
+    issuer: https://id.example.com/realms/main
+    client:
+      id: wordpress
+      authentication:
+        method: auto
+        secret: 'env://OIDC_CLIENT_SECRET'
+    scopes: [profile, email]
+    profiles: [oauth21]
+    provisioning:
+      mode: create_and_link          # or: create, link
+      link_by_verified_email: false
+      default_role: subscriber
+      claim_mapping: { email: email, first_name: given_name, last_name: family_name, display_name: name }
+      role_mapping:
+        - { claim: groups, value: wp-editors, role: editor }
+      role_sync: sync
+```
+
+Alternatively, return the same structure from a PHP file, or add providers with the filter
+`oidcauthentication_providers`. The protocol options (security profiles, PAR, `extensions.jar` with `by_reference`,
+`extensions.dpop`, `extensions.mtls`, …) are those of [`sritterkh/openid-connect`](https://github.com/sritterkh/php-openid-connect).
+
+Register these URLs at the provider (`{provider}` is the key below `providers`):
+
+| Purpose | URL |
+|---|---|
+| Redirect URI | `https://example.com/wp-login.php?action=oidcauthentication-callback&provider={provider}` |
+| Post-logout redirect URI | `…?action=oidcauthentication-logged-out&provider={provider}` |
+| Back-channel logout | `…?action=oidcauthentication-backchannel-logout&provider={provider}` |
+| Front-channel logout | `…?action=oidcauthentication-frontchannel-logout&provider={provider}` |
+| Initiate login URI | `…?action=oidcauthentication-initiate&provider={provider}` |
+| Request URIs (JAR by reference) | `…?action=oidcauthentication-request-object&provider={provider}&id=` |
+
+## Login
+
+- Buttons on the login page for every enabled provider (`login_form: false` hides one).
+- Shortcode: `[oidcauthentication_login provider="company" redirect_to="/members/"]`.
+- Errors are shown on the login page; details are logged (`WP_DEBUG_LOG`, action `oidcauthentication_log`).
+
+The login does not run through the `authenticate` filter, whose CAPTCHA and password plugins expect the login form.
+Refuse logins with the filter `oidcauthentication_authenticate` (return a `WP_Error`); `wp_login` fires as usual.
+
+## Users
+
+Identities (issuer + subject) are linked to users in user meta. Mapped profile fields, user meta (`meta.<key>`) and
+roles are updated at every login. Passwords, capabilities and session data can never be set from claims, and e-mail
+addresses marked as unverified are not taken over.
+
+## Logout
+
+- Logging out of WordPress ends the session at the provider (RP-initiated logout), unless `logout_at_provider: false`.
+- Back- and front-channel logouts end the WordPress sessions of the provider session at their next request — page
+  views, admin, REST API and AJAX alike.
+
+## Password logins
+
+Option `oidcauthentication_settings` → `password_login`: `allowed`, `disabled_for_linked_users`,
+`disabled_for_roles` (with `password_login_roles`) or `disabled`. Application passwords are not affected. In an
+emergency, `define('OIDCAUTHENTICATION_ALLOW_PASSWORD_LOGIN', true);` allows password logins again.
+
+## Hooks
+
+| Hook | Type | Purpose |
+|---|---|---|
+| `oidcauthentication_providers` | filter | providers defined in code |
+| `oidcauthentication_authenticate` | filter | refuse a login (`WP_Error`) |
+| `oidcauthentication_remember` | filter | persistent login cookie (default: session cookie) |
+| `oidcauthentication_environment` | filter | replace HTTP client, cache, clock or logger |
+| `oidcauthentication_login` | action | after a login (user, provider, validated result) |
+| `oidcauthentication_log` | action | log entries (level, message, context) |
+
+## Tests
+
+```bash
+composer install
+vendor/bin/phpunit -c phpunit.integration.xml.dist
+```
+
+The integration tests install WordPress (`roots/wordpress-no-content`) with the SQLite database integration into a
+temporary directory and run the complete flows against the in-process OpenID Provider of `sritterkh/oauth-test-kit`.
+
+## Trademarks
+
+The provider logos in `assets/icons/` are trademarks of their respective owners and are not covered by the MIT license
+of this plugin. They are used only to identify the providers.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

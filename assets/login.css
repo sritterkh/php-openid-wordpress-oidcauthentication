@@ -1,0 +1,52 @@
+/* Login buttons of OpenID Connect Authentication */
+.oidcauthentication-buttons {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0 0 16px;
+}
+
+.login .oidcauthentication-buttons .oidcauthentication-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 40px;
+	box-sizing: border-box;
+	white-space: normal;
+	text-align: center;
+}
+
+.oidcauthentication-button img {
+	flex: none;
+	width: 20px;
+	height: 20px;
+}
+
+.login form .oidcauthentication-separator {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0;
+	color: #646970;
+	font-size: 13px;
+}
+
+.oidcauthentication-separator::before,
+.oidcauthentication-separator::after {
+	content: "";
+	flex: 1;
+	border-top: 1px solid #dcdcde;
+}
+
+/* Password logins disabled for everybody: only the provider buttons remain. */
+.oidcauthentication-password-disabled #loginform > p,
+.oidcauthentication-password-disabled #loginform .user-pass-wrap,
+.oidcauthentication-password-disabled #nav {
+	display: none;
+}
+
+.oidcauthentication-password-disabled #loginform .oidcauthentication-buttons {
+	margin: 0;
+}
