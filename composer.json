@@ -27,9 +27,10 @@
         "security": "https://github.com/sritterkh/php-openid/security/policy"
     },
     "require": {
-        "php": ">=8.4",
         "ext-sodium": "*",
+        "php": ">=8.4",
         "nyholm/psr7": "^1.8.2",
+        "sritterkh/integration-kit": "self.version",
         "sritterkh/jose-web-token": "self.version",
         "sritterkh/oauth-client": "self.version",
         "sritterkh/openid-connect": "self.version",
