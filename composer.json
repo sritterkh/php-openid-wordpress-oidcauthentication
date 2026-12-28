@@ -16,8 +16,8 @@
     ],
     "authors": [
         {
-            "name": "php-openid contributors",
-            "homepage": "https://github.com/sritterkh/php-openid/graphs/contributors"
+            "name": "Steffen Ritter",
+            "homepage": "https://github.com/sritterkh"
         }
     ],
     "homepage": "https://github.com/sritterkh/php-openid",

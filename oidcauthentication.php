@@ -7,8 +7,8 @@
  * Version:           1.0.0-dev
  * Requires at least: 6.8
  * Requires PHP:      8.4
- * Author:            php-openid contributors
- * Author URI:        https://github.com/sritterkh/php-openid
+ * Author:            Steffen Ritter
+ * Author URI:        https://github.com/sritterkh
  * License:           MIT
  * License URI:       https://opensource.org/license/mit
  * Text Domain:       oidcauthentication
