@@ -77,5 +77,5 @@ Which data the provider processes, and under which terms, is decided by the prov
 
 == Changelog ==
 
-= Unreleased =
-* First version.
+= 1.1.0 =
+* First release.

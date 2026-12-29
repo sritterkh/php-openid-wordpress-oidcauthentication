@@ -10,8 +10,10 @@ several providers, user provisioning and single logout.**
 
 Part of [php-openid](https://github.com/sritterkh/php-openid). Plugin slug and text domain: `oidcauthentication`.
 
-> [!WARNING]
-> Under development, not yet released.
+> [!NOTE]
+> Submitted to the plugin directory of wordpress.org; until it is approved, install the release archive from the
+> [GitHub releases](https://github.com/sritterkh/php-openid/releases) or with Composer
+> (`composer require sritterkh/wordpress-oidcauthentication`).
 
 > [!NOTE]
 > This is a read-only split of the php-openid monorepository. Please open issues and pull requests
