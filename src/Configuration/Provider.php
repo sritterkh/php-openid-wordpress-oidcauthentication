@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 
+use Sritterkh\IntegrationKit\Claims\ClaimSet;
 use Sritterkh\OAuth\Exception\ConfigurationException;
 use Sritterkh\OAuth\Exception\ProfileViolationException;
 use Sritterkh\OAuth\Extension\ExtensionRegistry;
@@ -110,7 +111,8 @@ final class Provider
      */
     public function relyingPartyConfiguration(?string $redirectUri = null, ?string $postLogoutRedirectUri = null, ?RequestObjectPublisher $publisher = null): RelyingPartyConfiguration
     {
-        $config = $this->protocol;
+        // Mappings referring to claims of the access token ("access_token:roles") need them read.
+        $config = ClaimSet::enableAccessTokenClaims($this->protocol, $this->provisioning->claimReferences());
         if ($redirectUri !== null) {
             $config['redirect_uris'] = [$redirectUri];
         }

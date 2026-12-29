@@ -26,3 +26,6 @@ All notable changes to this plugin are documented in this file. The format follo
   integration tests.
 - Endpoints as actions of `wp-login.php`: no rewrite rules, works with every permalink setting.
 - Integration tests against a real WordPress on SQLite with an in-process OpenID Provider.
+- Claims from one source in access conditions, mappings and the user identifier: `id_token:…`, `userinfo:…` and
+  `access_token:…` (access tokens issued as JWT, read automatically when referenced), nested claims with dots, e.g.
+  `access_token:realm_access.roles`.

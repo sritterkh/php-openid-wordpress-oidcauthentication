@@ -6,6 +6,7 @@ namespace Sritterkh\WordPressOidcAuthentication\Login;
 
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
+use Sritterkh\IntegrationKit\Claims\ClaimSet;
 use Sritterkh\OpenIdConnect\AuthenticationResult;
 use Sritterkh\WordPressOidcAuthentication\Configuration\Provider;
 use Sritterkh\WordPressOidcAuthentication\Configuration\ProvisioningMode;
@@ -36,7 +37,7 @@ final class UserProvisioner
         $options = $provider->provisioning;
         $issuer = $result->idToken->issuer();
         $subject = $result->idToken->subject();
-        $claims = $result->claims()->all();
+        $claims = ClaimSet::fromResult($result);
         $now = $this->clock->now()->getTimestamp();
 
         // Checked at every login, before a user is looked up: linked users who no longer meet them are refused too.
@@ -74,9 +75,8 @@ final class UserProvisioner
     }
 
     /**
-     * @param array<string, mixed> $claims
      */
-    private function create(Provider $provider, array $claims, string $subject): WP_User
+    private function create(Provider $provider, ClaimSet $claims, string $subject): WP_User
     {
         $options = $provider->provisioning;
         $fields = self::profileFields($options, $claims);
@@ -120,9 +120,8 @@ final class UserProvisioner
     }
 
     /**
-     * @param array<string, mixed> $claims
      */
-    private function update(WP_User $user, ProvisioningOptions $options, array $claims): WP_User
+    private function update(WP_User $user, ProvisioningOptions $options, ClaimSet $claims): WP_User
     {
         $changes = array_filter(
             self::profileFields($options, $claims),
@@ -149,20 +148,19 @@ final class UserProvisioner
     /**
      * Profile fields from claims. The e-mail address is only taken if the provider does not mark it as unverified.
      *
-     * @param array<string, mixed> $claims
      *
      * @return array{user_email?: string, first_name?: string, last_name?: string, display_name?: string, nickname?: string, user_url?: string, description?: string, locale?: string} fields of wp_insert_user()
      */
-    private static function profileFields(ProvisioningOptions $options, array $claims): array
+    private static function profileFields(ProvisioningOptions $options, ClaimSet $claims): array
     {
         $fields = [];
         foreach ($options->claimMapping as $field => $claim) {
             $target = ProvisioningOptions::PROFILE_FIELDS[$field] ?? null;
-            $value = $claims[$claim] ?? null;
+            $value = $claims->get($claim);
             if ($target === null || !\is_string($value) || $value === '') {
                 continue;
             }
-            if ($target === 'user_email' && (($claims['email_verified'] ?? null) === false || is_email($value) === false)) {
+            if ($target === 'user_email' && ($claims->get('email_verified') === false || is_email($value) === false)) {
                 continue;
             }
             if ($target === 'user_url' && preg_match('#^https?://#i', $value) !== 1) {
@@ -175,12 +173,11 @@ final class UserProvisioner
     }
 
     /**
-     * @param array<string, mixed> $claims
      */
-    private function updateMeta(WP_User $user, ProvisioningOptions $options, array $claims): void
+    private function updateMeta(WP_User $user, ProvisioningOptions $options, ClaimSet $claims): void
     {
         foreach ($options->claimMapping as $field => $claim) {
-            if (!str_starts_with($field, ProvisioningOptions::META_PREFIX) || !ProvisioningOptions::isMappableField($field) || !\array_key_exists($claim, $claims)) {
+            if (!str_starts_with($field, ProvisioningOptions::META_PREFIX) || !ProvisioningOptions::isMappableField($field) || $claims->get($claim) === null) {
                 continue;
             }
             $key = substr($field, \strlen(ProvisioningOptions::META_PREFIX));
@@ -188,7 +185,7 @@ final class UserProvisioner
             if (!$wpdb instanceof wpdb || str_starts_with($key, $wpdb->get_blog_prefix())) {
                 continue; // per-site keys such as capabilities
             }
-            $value = $claims[$claim];
+            $value = $claims->get($claim);
             if (\is_scalar($value) || \is_array($value)) {
                 update_user_meta($user->ID, $key, $value);
             }
@@ -198,9 +195,8 @@ final class UserProvisioner
     /**
      * Adds roles whose rules match; with role synchronisation, removes mapped roles whose rules no longer match.
      *
-     * @param array<string, mixed> $claims
      */
-    private function applyRoleMapping(WP_User $user, ProvisioningOptions $options, array $claims): void
+    private function applyRoleMapping(WP_User $user, ProvisioningOptions $options, ClaimSet $claims): void
     {
         if ($options->roleMapping === []) {
             return;
@@ -223,12 +219,11 @@ final class UserProvisioner
     }
 
     /**
-     * @param array<string, mixed> $claims
      */
-    private static function findByVerifiedEmail(array $claims): ?WP_User
+    private static function findByVerifiedEmail(ClaimSet $claims): ?WP_User
     {
-        $email = $claims['email'] ?? null;
-        if (($claims['email_verified'] ?? null) !== true || !\is_string($email) || is_email($email) === false) {
+        $email = $claims->get('email');
+        if ($claims->get('email_verified') !== true || !\is_string($email) || is_email($email) === false) {
             return null;
         }
         $user = get_user_by('email', $email);
@@ -245,11 +240,10 @@ final class UserProvisioner
     }
 
     /**
-     * @param array<string, mixed> $claims
      */
-    private static function usernameCandidate(ProvisioningOptions $options, array $claims, string $subject): string
+    private static function usernameCandidate(ProvisioningOptions $options, ClaimSet $claims, string $subject): string
     {
-        $candidate = $claims[$options->usernameClaim] ?? $claims['preferred_username'] ?? $claims['email'] ?? null;
+        $candidate = $claims->get($options->usernameClaim) ?? $claims->get('preferred_username') ?? $claims->get('email');
         $candidate = \is_string($candidate) ? sanitize_user($candidate, true) : '';
         $candidate = mb_strtolower(mb_substr(trim($candidate), 0, 50));
 

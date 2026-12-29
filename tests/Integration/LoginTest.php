@@ -136,6 +136,29 @@ final class LoginTest extends IntegrationTestCase
     }
 
     #[Test]
+    public function mappingsReadClaimsOfTheAccessTokenAndTheUserInfoResponse(): void
+    {
+        $this->provider
+            ->issueJwtAccessTokens(['alice' => ['realm_access' => ['roles' => ['member', 'editor']]]])
+            ->addUserInfoClaims('alice', ['department' => 'Sales']);
+        $this->configureProviders(['company' => self::providerConfig(['provisioning' => [
+            'access' => [['claim' => 'access_token:realm_access.roles', 'value' => 'member']],
+            'role_mapping' => [['claim' => 'access_token:realm_access.roles', 'value' => 'editor', 'role' => 'editor']],
+            'claim_mapping' => ['email' => 'email', 'meta.department' => 'userinfo:department'],
+        ]])]);
+
+        $this->login('company');
+
+        $userId = get_current_user_id();
+        self::assertEqualsCanonicalizing(['subscriber', 'editor'], new WP_User($userId)->roles);
+        self::assertSame('Sales', get_user_meta($userId, 'department', true));
+
+        wp_set_current_user(0);
+        $this->provider->issueJwtAccessTokens(['alice' => ['realm_access' => ['roles' => ['guest']]]]);
+        self::assertStringContainsString('oidcauthentication_error=access_denied', $this->login('company')->getHeaderLine('Location'));
+    }
+
+    #[Test]
     public function accessConditionsDecideWhoMaySignIn(): void
     {
         $this->configureProviders(['company' => self::providerConfig(['provisioning' => ['access' => [['claim' => 'groups', 'value' => 'members']]]])]);

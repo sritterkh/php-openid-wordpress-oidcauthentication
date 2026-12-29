@@ -17,6 +17,7 @@ Sign in to WordPress with any OpenID Provider: Keycloak, Bare.ID, Microsoft Entr
 * Secure by default: PKCE, issuer identification (RFC 9207), pushed authorization requests, complete ID token validation; optional OAuth 2.1 and FAPI 2.0 profiles, signed request objects, DPoP and mutual TLS.
 * Several providers, set up from presets on the settings page or defined in code, with connection test and security grade.
 * Access conditions on claims; users are created and/or linked, profile fields and roles are mapped from claims.
+* Claims from the ID token, the UserInfo response or the access token (JWT access tokens, e.g. Keycloak roles).
 * English and German.
 * Single logout: RP-initiated, back-channel and front-channel logout.
 * Password logins can be disabled for linked users, for roles or for everybody.

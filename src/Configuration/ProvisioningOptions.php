@@ -124,6 +124,16 @@ final class ProvisioningOptions
     }
 
     /**
+     * The claims referenced by access conditions, field and role mapping and the username.
+     *
+     * @return list<string>
+     */
+    public function claimReferences(): array
+    {
+        return [...$this->access->references(), ...array_values($this->claimMapping), ...array_map(static fn(RoleMappingRule $rule): string => $rule->claim, $this->roleMapping), $this->usernameClaim];
+    }
+
+    /**
      * @return array{mode: string, link_by_verified_email: bool, default_role: string|null, claim_mapping: array<string, string>, role_mapping: list<array{claim: string, value: string, role: string}>, role_sync: string, username_claim: string, access: array{match: string, rules: list<array{claim: string, value: string}>}}
      */
     public function toArray(): array

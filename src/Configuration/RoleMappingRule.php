@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 
+use Sritterkh\IntegrationKit\Access\AccessCondition;
+use Sritterkh\IntegrationKit\Claims\ClaimSet;
+
 /**
  * Grants a role when a claim (a string or a list of strings, e.g. "groups") contains a value.
  */
@@ -16,15 +19,12 @@ final class RoleMappingRule
     ) {}
 
     /**
-     * @param array<string, mixed> $claims
+     * The claim is a reference of {@see ClaimSet}, e.g. "groups" or "access_token:roles".
+     *
+     * @param ClaimSet|array<string, mixed> $claims
      */
-    public function matches(array $claims): bool
+    public function matches(ClaimSet|array $claims): bool
     {
-        $claim = $claims[$this->claim] ?? null;
-        if (\is_string($claim)) {
-            return $claim === $this->value;
-        }
-
-        return \is_array($claim) && \in_array($this->value, $claim, true);
+        return new AccessCondition($this->claim, $this->value)->matches($claims);
     }
 }

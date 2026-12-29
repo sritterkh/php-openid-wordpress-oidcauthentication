@@ -240,6 +240,12 @@ foreach ($oidcauthentication_methods as $oidcauthentication_value => $oidcauthen
                     <p class="description"><?php esc_html_e('One line per field: "field = claim"; empty: e-mail address and names from the standard claims. Fields: email, first_name, last_name, display_name, nickname, url, description, locale, and user meta as "meta.<key>".', 'oidcauthentication'); ?></p>
                 </td>
             </tr>
+            <tr>
+                <th scope="row"><?php esc_html_e('Claims', 'oidcauthentication'); ?></th>
+                <td>
+                    <p class="description"><?php esc_html_e('Claims come from the ID token and the UserInfo response combined. A prefix takes a claim from one source: "id_token:groups", "userinfo:groups" or "access_token:roles" (access tokens issued as JWT, e.g. roles of Keycloak or Microsoft Entra ID); nested claims with dots, e.g. "access_token:realm_access.roles".', 'oidcauthentication'); ?></p>
+                </td>
+            </tr>
         </table>
 
         <?php submit_button($identifier === '' ? __('Add provider', 'oidcauthentication') : __('Save provider', 'oidcauthentication')); ?>

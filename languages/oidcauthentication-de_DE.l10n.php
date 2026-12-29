@@ -213,6 +213,8 @@ return ['project-id-version' => 'OpenID Connect Authentication', 'language' => '
     'Remove mapped roles the user no longer has at the provider' => 'Zugeordnete Rollen entfernen, die der Benutzer beim Anbieter nicht mehr hat',
     'Field mapping' => 'Feld-Zuordnung',
     'One line per field: "field = claim"; empty: e-mail address and names from the standard claims. Fields: email, first_name, last_name, display_name, nickname, url, description, locale, and user meta as "meta.<key>".' => 'Eine Zeile pro Feld: „Feld = Claim“; leer: E-Mail-Adresse und Namen aus den Standard-Claims. Felder: email, first_name, last_name, display_name, nickname, url, description, locale sowie Benutzer-Metadaten als „meta.<Schlüssel>“.',
+    'Claims' => 'Claims',
+    'Claims come from the ID token and the UserInfo response combined. A prefix takes a claim from one source: "id_token:groups", "userinfo:groups" or "access_token:roles" (access tokens issued as JWT, e.g. roles of Keycloak or Microsoft Entra ID); nested claims with dots, e.g. "access_token:realm_access.roles".' => 'Claims stammen aus ID Token und UserInfo-Antwort zusammen. Ein Präfix nimmt einen Claim aus einer bestimmten Quelle: „id_token:groups“, „userinfo:groups“ oder „access_token:roles“ (als JWT ausgestellte Access Tokens, z. B. Rollen von Keycloak oder Microsoft Entra ID); verschachtelte Claims mit Punkt, z. B. „access_token:realm_access.roles“.',
     'Save provider' => 'Anbieter speichern',
     'Delete this provider? Users linked to it can no longer sign in with it.' => 'Diesen Anbieter löschen? Damit verknüpfte Benutzer können sich darüber nicht mehr anmelden.',
     'Delete provider' => 'Anbieter löschen',

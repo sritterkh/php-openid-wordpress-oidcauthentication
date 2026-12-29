@@ -108,6 +108,20 @@ conditions). Identities (issuer + subject) are linked to users in user meta; adm
 roles are updated at every login. Passwords, capabilities and session data can never be set from claims, and e-mail
 addresses marked as unverified are not taken over.
 
+Claims come from the ID token and the UserInfo response combined. A prefix takes a claim from one source:
+`id_token:groups`, `userinfo:groups` or `access_token:roles`. Claims of the access token are available if the provider
+issues access tokens as JWT (RFC 9068), e.g. Keycloak's `access_token:realm_access.roles` or the `roles` of Microsoft
+Entra ID; they are then read automatically and verified with the keys of the provider. Nested claims are addressed
+with dots; a claim whose name contains dots itself (a URL) takes precedence.
+
+```php
+'provisioning' => [
+    'access' => [['claim' => 'access_token:realm_access.roles', 'value' => 'wordpress']],
+    'role_mapping' => [['claim' => 'access_token:realm_access.roles', 'value' => 'editor', 'role' => 'editor']],
+    'claim_mapping' => ['email' => 'email', 'meta.department' => 'userinfo:department'],
+],
+```
+
 ## Logout
 
 - Logging out of WordPress ends the session at the provider (RP-initiated logout), unless `logout_at_provider: false`.
