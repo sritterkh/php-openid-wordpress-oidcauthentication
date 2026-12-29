@@ -9,6 +9,8 @@ use Sritterkh\OAuth\Exception\OAuthException;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 
+\defined('ABSPATH') || exit;
+
 /**
  * All providers: those maintained on the settings page and those defined in code, which cannot be edited there.
  *
@@ -87,11 +89,11 @@ final class ProviderRepository
     public static function load(string $file): array
     {
         if (!is_file($file) || !is_readable($file)) {
-            throw new InvalidArgumentException(\sprintf('The provider configuration "%s" cannot be read.', $file));
+            throw new InvalidArgumentException(\sprintf('The provider configuration "%s" cannot be read.', esc_html($file)));
         }
         $data = str_ends_with(strtolower($file), '.php') ? (static fn(): mixed => require $file)() : Yaml::parseFile($file);
         if (!\is_array($data) || !\is_array($data['providers'] ?? [])) {
-            throw new InvalidArgumentException(\sprintf('The provider configuration "%s" must contain a "providers" map.', $file));
+            throw new InvalidArgumentException(\sprintf('The provider configuration "%s" must contain a "providers" map.', esc_html($file)));
         }
 
         return $data['providers'] ?? [];

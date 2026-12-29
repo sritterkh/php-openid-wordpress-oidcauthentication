@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Session;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Provider sessions ended by back- or front-channel logout. WordPress stores only hashes of session tokens, so the
  * affected sessions cannot be looked up directly; {@see SessionGuard} ends them when they are used next.

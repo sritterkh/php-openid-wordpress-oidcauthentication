@@ -10,6 +10,8 @@ use Sritterkh\OAuth\Credential\KeyProvider;
 use Sritterkh\OAuth\Credential\KeyReference;
 use Sritterkh\OAuth\Credential\SecretReference;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Resolves the references of the default key provider ("env://", "file://", inline) plus secrets and keys encrypted
  * in the settings ("wp-encrypted://").

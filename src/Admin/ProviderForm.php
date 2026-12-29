@@ -7,6 +7,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Admin;
 use Closure;
 use Sritterkh\IntegrationKit\Mapping\LineFormat;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Converts between the provider form of the settings page and the provider configuration (array schema).
  *

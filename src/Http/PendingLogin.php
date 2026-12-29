@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Http;
 
+\defined('ABSPATH') || exit;
+
 /**
  * What WordPress remembers about a transaction besides the protocol data: where to go afterwards.
  */

@@ -7,6 +7,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Session;
 use Sritterkh\OpenIdConnect\AuthenticationResult;
 use Sritterkh\WordPressOidcAuthentication\Configuration\Provider;
 
+\defined('ABSPATH') || exit;
+
 /**
  * How the user of a WordPress session authenticated at the provider. Kept in the session (the session tokens of
  * the user, stored server-side) for logout support.

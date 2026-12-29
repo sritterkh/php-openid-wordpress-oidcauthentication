@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Login;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Links provider identities (issuer + subject) to WordPress users, in user meta.
  *

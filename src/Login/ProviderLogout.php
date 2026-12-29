@@ -18,6 +18,8 @@ use Sritterkh\WordPressOidcAuthentication\Http\Endpoints;
 use Sritterkh\WordPressOidcAuthentication\Http\LogoutCookie;
 use Sritterkh\WordPressOidcAuthentication\Session\SessionStore;
 
+\defined('ABSPATH') || exit;
+
 /**
  * RP-initiated logout (OpenID Connect RP-Initiated Logout 1.0): when a user who signed in with a provider logs out
  * of WordPress, the session at the provider is ended as well, if the provider supports it and the provider setting
@@ -73,6 +75,7 @@ final class ProviderLogout
 
         $target = $requested !== '' ? $requested : add_query_arg('loggedout', 'true', wp_login_url());
         /** This filter is documented in wp-login.php */
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the core filter, as wp-login.php applies it
         $target = apply_filters('logout_redirect', $target, $requested, $user);
         $target = wp_validate_redirect(\is_string($target) ? $target : '', wp_login_url());
 

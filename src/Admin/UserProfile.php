@@ -8,6 +8,8 @@ use Sritterkh\OAuth\Exception\OAuthException;
 use Sritterkh\WordPressOidcAuthentication\Plugin;
 use WP_User;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The section "Single sign-on" of user profiles: the linked identities of the user. Administrators can unlink an
  * identity or link one manually (provider and subject). Whoever signs in with a linked identity uses the user, so
@@ -85,20 +87,22 @@ final class UserProfile
                     . '<input type="hidden" name="action" value="oidcauthentication_unlink_identity">'
                     . '<input type="hidden" name="user_id" value="' . esc_attr((string) $user->ID) . '">'
                     . '<input type="hidden" name="identity" value="' . esc_attr($hash) . '">'
-                    . wp_nonce_field('oidcauthentication_unlink_identity_' . $user->ID, '_wpnonce', true, false)
+                    . '<input type="hidden" name="_wpnonce" value="' . esc_attr(wp_create_nonce('oidcauthentication_unlink_identity_' . $user->ID)) . '">'
                     . '</form>';
             }
             echo '<form id="oidcauthentication-link" method="post" action="' . esc_url($action) . '">'
                 . '<input type="hidden" name="action" value="oidcauthentication_link_identity">'
                 . '<input type="hidden" name="user_id" value="' . esc_attr((string) $user->ID) . '">'
-                . wp_nonce_field('oidcauthentication_link_identity_' . $user->ID, '_wpnonce', true, false)
+                . '<input type="hidden" name="_wpnonce" value="' . esc_attr(wp_create_nonce('oidcauthentication_link_identity_' . $user->ID)) . '">'
                 . '</form>';
         });
     }
 
     public function unlink(): void
     {
-        $userId = $this->authorize('oidcauthentication_unlink_identity_');
+        $userId = self::userId();
+        check_admin_referer('oidcauthentication_unlink_identity_' . $userId);
+        $this->authorize($userId);
         $hash = isset($_POST['identity']) && \is_string($_POST['identity']) ? sanitize_key(wp_unslash($_POST['identity'])) : '';
         $this->plugin->identities()->unlink($userId, $hash);
         $this->back($userId, 'unlinked');
@@ -106,7 +110,9 @@ final class UserProfile
 
     public function link(): void
     {
-        $userId = $this->authorize('oidcauthentication_link_identity_');
+        $userId = self::userId();
+        check_admin_referer('oidcauthentication_link_identity_' . $userId);
+        $this->authorize($userId);
         $identifier = isset($_POST['oidcauthentication_provider']) && \is_string($_POST['oidcauthentication_provider']) ? sanitize_key(wp_unslash($_POST['oidcauthentication_provider'])) : '';
         $subject = isset($_POST['oidcauthentication_subject']) && \is_string($_POST['oidcauthentication_subject']) ? trim(sanitize_text_field(wp_unslash($_POST['oidcauthentication_subject']))) : '';
         $provider = $this->plugin->providers()->find($identifier);
@@ -128,7 +134,8 @@ final class UserProfile
 
     public function notice(): void
     {
-        $notice = isset($_GET['oidcauthentication_notice']) && \is_string($_GET['oidcauthentication_notice']) ? sanitize_key(wp_unslash($_GET['oidcauthentication_notice'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a message only
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a message only
+        $notice = isset($_GET['oidcauthentication_notice']) && \is_string($_GET['oidcauthentication_notice']) ? sanitize_key(wp_unslash($_GET['oidcauthentication_notice'])) : '';
         $messages = [
             'linked' => ['success', __('The identity was linked.', 'oidcauthentication')],
             'unlinked' => ['success', __('The identity was unlinked.', 'oidcauthentication')],
@@ -148,15 +155,20 @@ final class UserProfile
         return \is_string($date) ? $date : '–';
     }
 
-    private function authorize(string $action): int
+    /**
+     * The user whose identities are changed; part of the nonce action, which the caller verifies next.
+     */
+    private static function userId(): int
     {
-        $userId = isset($_POST['user_id']) && is_numeric($_POST['user_id']) ? (int) $_POST['user_id'] : 0;
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce action contains the user ID and is verified right after
+        return isset($_POST['user_id']) && is_numeric($_POST['user_id']) ? absint($_POST['user_id']) : 0;
+    }
+
+    private function authorize(int $userId): void
+    {
         if (!current_user_can(SettingsPage::CAPABILITY) || !current_user_can('edit_user', $userId)) {
             wp_die(esc_html__('You are not allowed to change the linked identities.', 'oidcauthentication'), 403);
         }
-        check_admin_referer($action . $userId);
-
-        return $userId;
     }
 
     private function back(int $userId, string $notice): never

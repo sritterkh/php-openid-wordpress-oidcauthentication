@@ -7,6 +7,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Http;
 use Nyholm\Psr7\ServerRequest;
 use Psr\Http\Message\ServerRequestInterface;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Creates the PSR-7 request of the current WordPress request. WordPress adds slashes to the superglobals; they
  * are removed here.
@@ -37,10 +39,14 @@ final class ServerRequestFactory
 
         $request = new ServerRequest($method, $uri, $headers, null, '1.1', $server);
 
-        return $request
-            ->withQueryParams(self::strings(wp_unslash($_GET)))
-            ->withParsedBody($method === 'POST' ? self::strings(wp_unslash($_POST)) : null)
-            ->withCookieParams(self::strings(wp_unslash($_COOKIE)));
+        // The responses of the provider (callback, logout) carry no nonce: "state" binds them to the browser and is
+        // verified by the library; the values are validated there, not displayed.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $query = self::strings(wp_unslash($_GET));
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        $body = $method === 'POST' ? self::strings(wp_unslash($_POST)) : null;
+
+        return $request->withQueryParams($query)->withParsedBody($body)->withCookieParams(self::strings(wp_unslash($_COOKIE)));
     }
 
     /**

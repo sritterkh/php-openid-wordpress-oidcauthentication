@@ -6,6 +6,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Http;
 
 use Sritterkh\WordPressOidcAuthentication\Configuration\Provider;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The URLs of the plugin's endpoints. They are actions of wp-login.php ("wp-login.php?action=oidcauthentication-
  * callback&provider=company"), which works with every permalink setting, keeps the login URL that security plugins may

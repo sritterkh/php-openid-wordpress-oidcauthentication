@@ -11,6 +11,8 @@ use Sritterkh\WordPressOidcAuthentication\Http\EndpointController;
 use Sritterkh\WordPressOidcAuthentication\Http\Endpoints;
 use WP_Error;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The login buttons (login page, shortcode "oidcauthentication_login", template function) and the error messages
  * on the login page.
@@ -59,7 +61,8 @@ final class LoginForm
      */
     public function renderOnLoginForm(): void
     {
-        $redirectTo = isset($_REQUEST['redirect_to']) && \is_string($_REQUEST['redirect_to']) ? sanitize_url(wp_unslash($_REQUEST['redirect_to'])) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the target is validated when the login starts
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the target is validated when the login starts
+        $redirectTo = isset($_REQUEST['redirect_to']) && \is_string($_REQUEST['redirect_to']) ? sanitize_url(wp_unslash($_REQUEST['redirect_to'])) : null;
         $buttons = $this->buttons($redirectTo);
         if ($buttons === '') {
             return;
@@ -67,7 +70,8 @@ final class LoginForm
         if (!$this->passwordLogin->hidesPasswordForm()) {
             echo '<p class="oidcauthentication-separator"><span>' . esc_html__('or', 'oidcauthentication') . '</span></p>';
         }
-        echo $buttons; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in buttons()
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in buttons()
+        echo $buttons;
     }
 
     /**
@@ -93,7 +97,8 @@ final class LoginForm
      */
     public function loginErrors(mixed $errors): mixed
     {
-        $code = isset($_GET[EndpointController::ERROR_PARAMETER]) && \is_string($_GET[EndpointController::ERROR_PARAMETER]) ? (string) preg_replace('/[^a-z0-9._-]/', '', strtolower(wp_unslash($_GET[EndpointController::ERROR_PARAMETER]))) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only selects a message
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only selects a message
+        $code = isset($_GET[EndpointController::ERROR_PARAMETER]) && \is_string($_GET[EndpointController::ERROR_PARAMETER]) ? (string) preg_replace('/[^a-z0-9._-]/', '', strtolower(sanitize_text_field(wp_unslash($_GET[EndpointController::ERROR_PARAMETER])))) : '';
         if ($code === '' || !$errors instanceof WP_Error) {
             return $errors;
         }

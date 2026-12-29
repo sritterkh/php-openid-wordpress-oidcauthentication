@@ -8,6 +8,8 @@ use DateInterval;
 use DateTimeImmutable;
 use Psr\SimpleCache\CacheInterface;
 
+\defined('ABSPATH') || exit;
+
 /**
  * PSR-16 adapter for WordPress transients (stored in the options table or in the persistent object cache).
  *

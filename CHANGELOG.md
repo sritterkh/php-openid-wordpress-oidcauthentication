@@ -29,3 +29,5 @@ All notable changes to this plugin are documented in this file. The format follo
 - Claims from one source in access conditions, mappings and the user identifier: `id_token:…`, `userinfo:…` and
   `access_token:…` (access tokens issued as JWT, read automatically when referenced), nested claims with dots, e.g.
   `access_token:realm_access.roles`.
+- Release for the plugin directory of wordpress.org: the release archive passes the official Plugin Check (also in CI),
+  contains `composer.json`, and is attached to GitHub releases and deployed to wordpress.org for release tags.

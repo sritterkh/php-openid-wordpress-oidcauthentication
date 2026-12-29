@@ -10,6 +10,8 @@ use Sritterkh\WordPressOidcAuthentication\Configuration\PluginSettings;
 use WP_Error;
 use WP_User;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Refuses password logins and password resets for users who must sign in with a provider.
  *

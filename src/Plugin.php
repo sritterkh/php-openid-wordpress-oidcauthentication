@@ -34,6 +34,8 @@ use Sritterkh\WordPressOidcAuthentication\Session\SessionGuard;
 use Sritterkh\WordPressOidcAuthentication\Session\SessionStore;
 use wpdb;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The plugin: registers the hooks and creates the services when they are first needed.
  */
@@ -250,12 +252,10 @@ final class Plugin
         if (!$wpdb instanceof wpdb) {
             return;
         }
-        $queries = [
-            $wpdb->prepare('DELETE FROM %i WHERE meta_key LIKE %s', $wpdb->usermeta, $wpdb->esc_like(IdentityRepository::DETAILS_PREFIX) . '%'),
-            $wpdb->prepare('DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s', $wpdb->options, $wpdb->esc_like('_transient_oidcauthentication_') . '%', $wpdb->esc_like('_transient_timeout_oidcauthentication_') . '%'),
-        ];
-        foreach (array_filter($queries, is_string(...)) as $query) {
-            $wpdb->query($query); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- prepared above
-        }
+        // Identity details and transients have generated names; there is no API to delete them by prefix.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE meta_key LIKE %s', $wpdb->usermeta, $wpdb->esc_like(IdentityRepository::DETAILS_PREFIX) . '%') ?? '');
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s', $wpdb->options, $wpdb->esc_like('_transient_oidcauthentication_') . '%', $wpdb->esc_like('_transient_timeout_oidcauthentication_') . '%') ?? '');
     }
 }

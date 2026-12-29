@@ -6,6 +6,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Admin;
 
 use Sritterkh\WordPressOidcAuthentication\Configuration\ProviderType;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The starting points for a new provider, the most common products first. Every preset uses secure defaults; the best
  * protocol options are negotiated from the provider's metadata.

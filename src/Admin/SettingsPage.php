@@ -13,6 +13,8 @@ use Sritterkh\WordPressOidcAuthentication\Configuration\ProviderType;
 use Sritterkh\WordPressOidcAuthentication\Environment\SecretEncryption;
 use Sritterkh\WordPressOidcAuthentication\Plugin;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The page Settings › OpenID Connect: providers (list, presets, form, connection test and assessment) and the
  * password login policy. Changes are posted to admin-post.php with a nonce and require "manage_options".
@@ -90,8 +92,10 @@ final class SettingsPage
      */
     public function saveProvider(): void
     {
-        $this->authorize('oidcauthentication_save_provider');
-        $input = isset($_POST['provider']) && \is_array($_POST['provider']) ? wp_unslash($_POST['provider']) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated by Provider::fromArray()
+        check_admin_referer('oidcauthentication_save_provider');
+        $this->authorize();
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated by Provider::fromArray()
+        $input = isset($_POST['provider']) && \is_array($_POST['provider']) ? wp_unslash($_POST['provider']) : [];
         $input = \is_array($input) ? $input : [];
         $original = isset($_POST['original']) && \is_string($_POST['original']) ? sanitize_key(wp_unslash($_POST['original'])) : '';
         $identifier = $original !== '' ? $original : (\is_string($input['identifier'] ?? null) ? strtolower(trim($input['identifier'])) : '');
@@ -117,7 +121,8 @@ final class SettingsPage
 
     public function deleteProvider(): void
     {
-        $this->authorize('oidcauthentication_delete_provider');
+        check_admin_referer('oidcauthentication_delete_provider');
+        $this->authorize();
         $identifier = isset($_POST['provider']) && \is_string($_POST['provider']) ? sanitize_key(wp_unslash($_POST['provider'])) : '';
         $stored = self::storedProviders();
         unset($stored[$identifier]);
@@ -127,7 +132,8 @@ final class SettingsPage
 
     public function saveSettings(): void
     {
-        $this->authorize('oidcauthentication_save_settings');
+        check_admin_referer('oidcauthentication_save_settings');
+        $this->authorize();
         $mode = isset($_POST['password_login']) && \is_string($_POST['password_login']) ? sanitize_key(wp_unslash($_POST['password_login'])) : '';
         $roles = isset($_POST['password_login_roles']) && \is_array($_POST['password_login_roles']) ? array_map('sanitize_key', wp_unslash($_POST['password_login_roles'])) : [];
         $settings = new PluginSettings(PasswordLogin::tryFrom($mode) ?? PasswordLogin::Allowed, array_values(array_intersect($roles, array_keys(wp_roles()->get_names()))));
@@ -189,17 +195,17 @@ final class SettingsPage
     {
         $file = \dirname($this->plugin->file) . '/templates/admin/' . $name . '.php';
         (static function (string $file, array $variables): void {
-            extract($variables, \EXTR_SKIP); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract -- template variables
+            // phpcs:ignore WordPress.PHP.DontExtract.extract_extract -- template variables
+            extract($variables, \EXTR_SKIP);
             require $file;
         })($file, $variables);
     }
 
-    private function authorize(string $action): void
+    private function authorize(): void
     {
         if (!current_user_can(self::CAPABILITY)) {
             wp_die(esc_html__('You are not allowed to manage the login providers.', 'oidcauthentication'), 403);
         }
-        check_admin_referer($action);
     }
 
     /**
@@ -233,6 +239,7 @@ final class SettingsPage
 
     private static function query(string $name): string
     {
-        return isset($_GET[$name]) && \is_string($_GET[$name]) ? sanitize_key(wp_unslash($_GET[$name])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a view only
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- selects a view only
+        return isset($_GET[$name]) && \is_string($_GET[$name]) ? sanitize_key(wp_unslash($_GET[$name])) : '';
     }
 }

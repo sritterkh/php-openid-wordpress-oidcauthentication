@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Who may still sign in with a password.
  */

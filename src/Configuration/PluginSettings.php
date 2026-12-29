@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The general settings (option "oidcauthentication_settings").
  */

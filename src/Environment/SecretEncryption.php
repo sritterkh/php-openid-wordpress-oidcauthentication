@@ -8,6 +8,8 @@ use SensitiveParameter;
 use Sritterkh\IntegrationKit\Crypto\SecretBox;
 use Sritterkh\OAuth\Exception\ConfigurationException;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Encrypts secrets stored in the settings and the login cookies (libsodium secretbox, authenticated encryption).
  *

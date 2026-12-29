@@ -192,8 +192,8 @@ msgid "Restrict the accepted algorithms to PS256, ES256 or EdDSA if the server s
 msgstr "Beschränken Sie die akzeptierten Algorithmen auf PS256, ES256 oder EdDSA, wenn der Server sie unterstützt."
 
 #, php-format
-msgid "The setting \"%s\" is %s seconds."
-msgstr "Die Einstellung „%s“ beträgt %s Sekunden."
+msgid "The setting \"%1$s\" is %2$s seconds."
+msgstr "Die Einstellung „%1$s“ beträgt %2$s Sekunden."
 
 msgid "Reduce the value to limit the window for replay and stale transactions."
 msgstr "Verringern Sie den Wert, um das Zeitfenster für Replays und veraltete Transaktionen zu begrenzen."

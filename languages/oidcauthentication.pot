@@ -190,7 +190,7 @@ msgid "Restrict the accepted algorithms to PS256, ES256 or EdDSA if the server s
 msgstr ""
 
 #, php-format
-msgid "The setting \"%s\" is %s seconds."
+msgid "The setting \"%1$s\" is %2$s seconds."
 msgstr ""
 
 msgid "Reduce the value to limit the window for replay and stale transactions."

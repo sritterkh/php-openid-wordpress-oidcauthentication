@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Whether a provider may create WordPress users, link existing ones, or both.
  */

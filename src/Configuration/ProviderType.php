@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The product behind a provider. It selects the preset and the icon; the protocol itself is always standard OpenID
  * Connect.

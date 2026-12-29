@@ -6,6 +6,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Session;
 
 use WP_Session_Tokens;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Reads the {@see SessionState} of WordPress sessions. It is attached to the session when it is created (filter
  * "attach_session_information"), so it works with every session token manager.

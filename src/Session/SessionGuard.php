@@ -6,6 +6,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Session;
 
 use Psr\Log\LoggerInterface;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Ends WordPress sessions whose provider session was logged out (back- or front-channel logout): the current user
  * is determined as nobody, and the session is destroyed. Works for every kind of request, including the REST API.

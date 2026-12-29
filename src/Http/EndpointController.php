@@ -24,6 +24,8 @@ use Sritterkh\WordPressOidcAuthentication\Login\ProvisioningException;
 use Sritterkh\WordPressOidcAuthentication\Login\SignOn;
 use Sritterkh\WordPressOidcAuthentication\Session\RevocationList;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The endpoints of {@see Endpoints}: start of the login, callback, third-party initiated login, return from the
  * logout at the provider, back- and front-channel logout, and request objects passed by reference.

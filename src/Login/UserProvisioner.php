@@ -15,6 +15,8 @@ use Sritterkh\WordPressOidcAuthentication\Configuration\RoleMappingRule;
 use WP_User;
 use wpdb;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Resolves, links, creates and updates the WordPress user for a validated authentication.
  *
@@ -42,7 +44,7 @@ final class UserProvisioner
 
         // Checked at every login, before a user is looked up: linked users who no longer meet them are refused too.
         if (!$options->access->allows($claims)) {
-            throw new ProvisioningException(ProvisioningException::ACCESS_DENIED, 'The claims do not meet the access conditions of the provider.');
+            throw ProvisioningException::accessDenied();
         }
 
         $userId = $this->identities->findUserId($issuer, $subject);
@@ -64,7 +66,7 @@ final class UserProvisioner
         }
 
         if ($options->mode === ProvisioningMode::Link) {
-            throw new ProvisioningException(ProvisioningException::USER_NOT_LINKED, 'The identity is not linked to a user, and the provider does not create users.');
+            throw ProvisioningException::notLinked();
         }
 
         $user = $this->create($provider, $claims, $subject);
@@ -87,11 +89,11 @@ final class UserProvisioner
             'role' => self::defaultRole($options),
         ] + $fields);
         if (is_wp_error($userId)) {
-            throw new ProvisioningException(ProvisioningException::USER_NOT_CREATED, 'The user cannot be created: ' . $userId->get_error_message());
+            throw ProvisioningException::notCreated('The user cannot be created: ' . esc_html($userId->get_error_message()));
         }
         $user = get_userdata($userId);
         if (!$user instanceof WP_User) {
-            throw new ProvisioningException(ProvisioningException::USER_NOT_CREATED, 'The new user cannot be read back.'); // @codeCoverageIgnore
+            throw ProvisioningException::notCreated('The new user cannot be read back.'); // @codeCoverageIgnore
         }
 
         $this->applyRoleMapping($user, $options, $claims);
@@ -106,13 +108,13 @@ final class UserProvisioner
     private function ensureMembership(WP_User $user, ProvisioningOptions $options): WP_User
     {
         if (is_multisite() && is_user_spammy($user)) {
-            throw new ProvisioningException(ProvisioningException::USER_NOT_ALLOWED, 'The user is marked as spammer.');
+            throw ProvisioningException::notAllowed('The user is marked as spammer.');
         }
         if (!is_multisite() || is_user_member_of_blog($user->ID)) {
             return $user;
         }
         if ($options->mode === ProvisioningMode::Link) {
-            throw new ProvisioningException(ProvisioningException::USER_NOT_ALLOWED, 'The user is not a member of this site.');
+            throw ProvisioningException::notAllowed('The user is not a member of this site.');
         }
         add_user_to_blog(get_current_blog_id(), $user->ID, self::defaultRole($options));
 

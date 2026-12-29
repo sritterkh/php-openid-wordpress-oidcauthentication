@@ -9,6 +9,8 @@ use Psr\Http\Message\ServerRequestInterface;
 use Sritterkh\IntegrationKit\Http\StateCookie;
 use Sritterkh\WordPressOidcAuthentication\Environment\SecretEncryption;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Remembers an RP-initiated logout (state and return URL) in an encrypted cookie until the user returns from the
  * provider; the WordPress session has already ended at that point.

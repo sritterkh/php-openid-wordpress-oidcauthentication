@@ -62,7 +62,7 @@ return ['project-id-version' => 'OpenID Connect Authentication', 'language' => '
     'Enable RFC 9207 support at the authorization server, especially when several servers are used.' => 'Aktivieren Sie RFC 9207 am Autorisierungsserver, besonders wenn mehrere Server verwendet werden.',
     'Tokens signed with %s are accepted.' => 'Mit %s signierte Tokens werden akzeptiert.',
     'Restrict the accepted algorithms to PS256, ES256 or EdDSA if the server supports them.' => 'Beschränken Sie die akzeptierten Algorithmen auf PS256, ES256 oder EdDSA, wenn der Server sie unterstützt.',
-    'The setting "%s" is %s seconds.' => 'Die Einstellung „%s“ beträgt %s Sekunden.',
+    'The setting "%1$s" is %2$s seconds.' => 'Die Einstellung „%1$s“ beträgt %2$s Sekunden.',
     'Reduce the value to limit the window for replay and stale transactions.' => 'Verringern Sie den Wert, um das Zeitfenster für Replays und veraltete Transaktionen zu begrenzen.',
     'Access and refresh tokens are bound to a key of the client (DPoP): stolen tokens cannot be used.' => 'Access- und Refresh-Tokens sind an einen Schlüssel des Clients gebunden (DPoP): Gestohlene Tokens sind nutzlos.',
     'Access tokens are bound to the TLS client certificate: stolen tokens cannot be used.' => 'Access-Tokens sind an das TLS-Client-Zertifikat gebunden: Gestohlene Tokens sind nutzlos.',

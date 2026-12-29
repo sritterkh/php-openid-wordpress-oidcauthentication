@@ -12,6 +12,8 @@ use Sritterkh\OpenIdConnect\RelyingParty;
 use Sritterkh\WordPressOidcAuthentication\Configuration\Provider;
 use Sritterkh\WordPressOidcAuthentication\Http\Endpoints;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Creates the relying party of a provider with the endpoint URLs of this site.
  */

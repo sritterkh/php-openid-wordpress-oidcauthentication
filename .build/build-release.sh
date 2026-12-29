@@ -23,6 +23,7 @@ for file in oidcauthentication.php uninstall.php readme.txt LICENSE CHANGELOG.md
     cp -R "$plugin/$file" "$work/source/"
 done
 sed -i.bak "s/^ \* Version: .*/ * Version:           $version/" "$work/source/oidcauthentication.php" && rm "$work/source/oidcauthentication.php.bak"
+sed -i.bak "s/^Stable tag: .*/Stable tag: $version/" "$work/source/readme.txt" && rm "$work/source/readme.txt.bak"
 php -r '
     [$file, $root, $version] = array_slice($argv, 1);
     $composer = json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
@@ -51,7 +52,18 @@ composer dump-autoload --working-dir="$work/scoped" --classmap-authoritative --n
 for file in readme.txt LICENSE CHANGELOG.md README.md assets languages; do
     cp -R "$work/source/$file" "$work/scoped/"
 done
-rm -f "$work/scoped/composer.json" "$work/scoped/composer.lock" "$work/scoped/vendor/composer/installed.json" "$work/scoped/vendor/composer/installed.php" "$work/scoped/vendor/composer/InstalledVersions.php"
+rm -f "$work/scoped/composer.lock" "$work/scoped/vendor/composer/installed.json" "$work/scoped/vendor/composer/installed.php" "$work/scoped/vendor/composer/InstalledVersions.php"
+# composer.json of the plugin with the released versions of the libraries: documents the contents of vendor/ (which
+# are prefixed with OidcAuthenticationVendor\); installations with Composer require the package instead.
+php -r '
+    [$source, $target, $version] = array_slice($argv, 1);
+    $composer = json_decode(file_get_contents($source), true, flags: JSON_THROW_ON_ERROR);
+    unset($composer["require-dev"], $composer["autoload-dev"], $composer["scripts"], $composer["minimum-stability"]);
+    $composer["version"] = $version;
+    $composer["require"] = array_map(static fn(string $constraint): string => $constraint === "self.version" ? $version : $constraint, $composer["require"]);
+    $composer["config"] = ["sort-packages" => true];
+    file_put_contents($target, json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
+' "$plugin/composer.json" "$work/scoped/composer.json" "$version"
 
 # 3. The archive: one folder named after the plugin slug, as WordPress expects.
 mv "$work/scoped" "$work/oidcauthentication"

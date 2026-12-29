@@ -11,6 +11,8 @@ use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
 use Sritterkh\OAuth\Grant\AuthorizationCode\TransactionStore;
 use Sritterkh\WordPressOidcAuthentication\Environment\SecretEncryption;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Keeps pending authorization transactions in an encrypted cookie bound to the browser ({@see TransactionCookie});
  * WordPress has no session before the login. Each transaction carries its target ({@see PendingLogin}).

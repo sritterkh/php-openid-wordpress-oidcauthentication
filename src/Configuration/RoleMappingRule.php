@@ -7,6 +7,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 use Sritterkh\IntegrationKit\Access\AccessCondition;
 use Sritterkh\IntegrationKit\Claims\ClaimSet;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Grants a role when a claim (a string or a list of strings, e.g. "groups") contains a value.
  */

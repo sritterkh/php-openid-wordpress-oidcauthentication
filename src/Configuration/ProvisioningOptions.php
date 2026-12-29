@@ -7,6 +7,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Configuration;
 use Sritterkh\IntegrationKit\Access\AccessRules;
 use Sritterkh\OAuth\Exception\ConfigurationException;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Rules for creating, linking and updating WordPress users from OpenID Connect claims.
  *
@@ -48,12 +50,12 @@ final class ProvisioningOptions
     ) {
         foreach (array_keys($claimMapping) as $field) {
             if (!self::isMappableField($field)) {
-                throw ConfigurationException::invalid(\sprintf('The user field "%s" cannot be set from claims; use one of %s or "meta.<key>".', $field, implode(', ', array_keys(self::PROFILE_FIELDS))));
+                throw ConfigurationException::invalid(\sprintf('The user field "%s" cannot be set from claims; use one of %s or "meta.<key>".', esc_html($field), esc_html(implode(', ', array_keys(self::PROFILE_FIELDS)))));
             }
         }
         foreach ([$defaultRole, ...array_map(static fn(RoleMappingRule $rule): string => $rule->role, $roleMapping)] as $role) {
             if ($role !== null && preg_match('/^[a-z0-9_-]+$/', $role) !== 1) {
-                throw ConfigurationException::invalid(\sprintf('"%s" is not a valid role name.', $role));
+                throw ConfigurationException::invalid(\sprintf('"%s" is not a valid role name.', esc_html($role)));
             }
         }
     }

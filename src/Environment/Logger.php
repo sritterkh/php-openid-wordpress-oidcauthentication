@@ -9,6 +9,8 @@ use Psr\Log\LogLevel;
 use Stringable;
 use Throwable;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Writes warnings and errors to the PHP error log when WP_DEBUG_LOG is enabled, and passes every entry to the
  * action "oidcauthentication_log" (level, message, context) for logging plugins.
@@ -30,7 +32,8 @@ final class Logger extends AbstractLogger
         do_action('oidcauthentication_log', $level, $message, $context);
 
         if (\defined('WP_DEBUG_LOG') && WP_DEBUG_LOG && \in_array($level, self::LOGGED_LEVELS, true)) {
-            error_log(\sprintf('[oidcauthentication] %s: %s', $level, $message)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+            error_log(\sprintf('[oidcauthentication] %s: %s', $level, $message));
         }
     }
 

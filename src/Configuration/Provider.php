@@ -14,6 +14,8 @@ use Sritterkh\OAuth\Mtls\Mtls;
 use Sritterkh\OpenIdConnect\Configuration\RelyingPartyConfiguration;
 use Sritterkh\WordPressOidcAuthentication\Environment\WordPressHttpClient;
 
+\defined('ABSPATH') || exit;
+
 /**
  * A login provider, from the settings page or from code.
  *
@@ -52,19 +54,19 @@ final class Provider
     public static function fromArray(string $identifier, array $config, string $source = self::SOURCE_SETTINGS): self
     {
         if (!self::isValidIdentifier($identifier)) {
-            throw ConfigurationException::invalid(\sprintf('The provider identifier "%s" must consist of lower-case letters, digits, "-" and "_".', $identifier));
+            throw ConfigurationException::invalid(\sprintf('The provider identifier "%s" must consist of lower-case letters, digits, "-" and "_".', esc_html($identifier)));
         }
 
         $type = ProviderType::tryFrom(\is_string($config['type'] ?? null) ? $config['type'] : ProviderType::Generic->value)
-            ?? throw ConfigurationException::invalid(\sprintf('The provider "%s" has an unknown type; use one of: %s.', $identifier, implode(', ', array_column(ProviderType::cases(), 'value'))));
+            ?? throw ConfigurationException::invalid(\sprintf('The provider "%s" has an unknown type; use one of: %s.', esc_html($identifier), esc_html(implode(', ', array_column(ProviderType::cases(), 'value')))));
 
         $provisioning = $config['provisioning'] ?? [];
         if (!\is_array($provisioning)) {
-            throw ConfigurationException::invalid(\sprintf('"provisioning" of the provider "%s" must be an object.', $identifier));
+            throw ConfigurationException::invalid(\sprintf('"provisioning" of the provider "%s" must be an object.', esc_html($identifier)));
         }
         foreach (['enabled', 'login_form', 'logout_at_provider'] as $flag) {
             if (isset($config[$flag]) && !\is_bool($config[$flag])) {
-                throw ConfigurationException::invalid(\sprintf('"%s" of the provider "%s" must be true or false.', $flag, $identifier));
+                throw ConfigurationException::invalid(\sprintf('"%s" of the provider "%s" must be true or false.', esc_html($flag), esc_html($identifier)));
             }
         }
 

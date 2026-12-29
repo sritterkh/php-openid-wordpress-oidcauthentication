@@ -12,6 +12,8 @@ use Psr\Http\Message\ResponseInterface;
 use Sritterkh\OAuth\Credential\SecretReference;
 use Sritterkh\OAuth\Exception\ConfigurationException;
 
+\defined('ABSPATH') || exit;
+
 /**
  * PSR-18 client on top of the HTTP API of WordPress (wp_remote_request()), so proxy settings, the CA bundle and the
  * "http_request_args" and "pre_http_request" filters apply. Redirects are not followed and HTTP errors are
@@ -93,11 +95,16 @@ final class WordPressHttpClient implements ClientInterface
         if ($certificate !== null && $key !== null) {
             $arguments[self::CERTIFICATE_ARGUMENT] = $certificate;
             $passphrase = $this->passphrase === null ? null : new WordPressKeyProvider()->secret(SecretReference::fromString(self::secretUri($this->passphrase)));
+            // The HTTP API of WordPress has no options for client certificates (mutual TLS, RFC 8705); they are set on the
+            // cURL handle of the request through the action "http_api_curl", which exists for this purpose.
             $configureCurl = static function (mixed $handle) use ($certificate, $key, $passphrase): void {
                 if ($handle instanceof CurlHandle) {
+                    // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt
                     curl_setopt($handle, \CURLOPT_SSLCERT, $certificate);
+                    // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt
                     curl_setopt($handle, \CURLOPT_SSLKEY, $key);
                     if ($passphrase !== null && $passphrase !== '') {
+                        // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt
                         curl_setopt($handle, \CURLOPT_KEYPASSWD, $passphrase);
                     }
                 }
@@ -114,7 +121,8 @@ final class WordPressHttpClient implements ClientInterface
         }
 
         if (is_wp_error($result)) {
-            throw new NetworkException($request, $result->get_error_message());
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the request object is not output
+            throw new NetworkException($request, esc_html($result->get_error_message()));
         }
 
         $status = wp_remote_retrieve_response_code($result);

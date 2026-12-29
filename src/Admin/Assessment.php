@@ -9,6 +9,8 @@ use Sritterkh\OAuth\Security\SecurityNegotiator;
 use Sritterkh\WordPressOidcAuthentication\Configuration\Provider;
 use Sritterkh\WordPressOidcAuthentication\Environment\RelyingPartyFactory;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Connects to a provider (discovery, metadata validation) and assesses the resulting configuration for the settings
  * page.

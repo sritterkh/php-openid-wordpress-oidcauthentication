@@ -12,6 +12,8 @@ use Sritterkh\WordPressOidcAuthentication\Session\SessionStore;
 use WP_Error;
 use WP_User;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Signs in the WordPress user of a validated authentication: provisions the user, creates the session with the
  * authentication state, and fires "wp_login" like a password login.
@@ -47,7 +49,7 @@ final class SignOn
             $message = $allowed instanceof WP_Error ? $allowed->get_error_message() : 'refused by a filter';
             $this->logger->notice('The login of user {user} with provider "{provider}" was refused: {message}', ['user' => $user->ID, 'provider' => $provider->identifier, 'message' => $message]);
 
-            throw new ProvisioningException(ProvisioningException::USER_NOT_ALLOWED, $message);
+            throw ProvisioningException::notAllowed(esc_html($message));
         }
 
         /**
@@ -65,6 +67,7 @@ final class SignOn
         wp_set_current_user($user->ID);
 
         /** This action is documented in wp-includes/user.php */
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the core action of a login, as wp_signon() fires it
         do_action('wp_login', $user->user_login, $user);
 
         /**
@@ -89,6 +92,7 @@ final class SignOn
         $target = $requested !== '' ? $requested : admin_url();
 
         /** This filter is documented in wp-login.php */
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the core filter, as wp-login.php applies it
         $target = apply_filters('login_redirect', $target, $requested, $user);
         $target = \is_string($target) ? $target : admin_url();
         if ($target === '' || $target === 'wp-admin/' || $target === admin_url()) {

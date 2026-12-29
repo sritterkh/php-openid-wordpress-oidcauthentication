@@ -6,6 +6,8 @@ namespace Sritterkh\WordPressOidcAuthentication\Http;
 
 use Psr\Http\Message\ResponseInterface;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Sends a PSR-7 response and ends the request.
  */
@@ -29,7 +31,8 @@ final class ResponseEmitter
                 }
             }
         }
-        echo $response->getBody(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the response body is prepared by the endpoints
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the response body is prepared by the endpoints
+        echo $response->getBody();
 
         exit;
     }

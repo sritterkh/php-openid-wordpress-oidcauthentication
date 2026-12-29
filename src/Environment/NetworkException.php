@@ -8,6 +8,8 @@ use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use RuntimeException;
 
+\defined('ABSPATH') || exit;
+
 /**
  * The HTTP API of WordPress could not send a request.
  */
