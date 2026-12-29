@@ -1,7 +1,7 @@
 # OpenID Connect Authentication for WordPress
 
-**OpenID Connect login for WordPress — secure by default, with pushed authorization requests, security profiles,
-several providers, user provisioning and single logout.**
+OpenID Connect login for WordPress: several providers, user provisioning, single logout, pushed authorization requests
+and security profiles.
 
 [![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
 [![WordPress](https://img.shields.io/badge/WordPress-6.8%20%E2%80%93%207.2-blue.svg?logo=wordpress)](https://wordpress.org/)
@@ -127,8 +127,8 @@ with dots; a claim whose name contains dots itself (a URL) takes precedence.
 ## Logout
 
 - Logging out of WordPress ends the session at the provider (RP-initiated logout), unless `logout_at_provider: false`.
-- Back- and front-channel logouts end the WordPress sessions of the provider session at their next request — page
-  views, admin, REST API and AJAX alike.
+- Back- and front-channel logouts end the WordPress sessions belonging to the provider session at their next request,
+  whether that is a page view, the admin, the REST API or AJAX.
 
 ## Password logins
 

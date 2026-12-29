@@ -8,13 +8,13 @@ Stable tag: trunk
 License: MIT
 License URI: https://opensource.org/license/mit
 
-Sign in with Keycloak, Microsoft Entra ID, Google or any OpenID Provider: secure by default, several providers, user provisioning and single logout.
+Sign in with Keycloak, Microsoft Entra ID, Google or any other OpenID Provider. Several providers, user provisioning and single logout.
 
 == Description ==
 
 Sign in to WordPress with any OpenID Provider: Keycloak, Bare.ID, Microsoft Entra ID, AD FS, Google, Auth0 and others.
 
-* Secure by default: PKCE, issuer identification (RFC 9207), pushed authorization requests, complete ID token validation; optional OAuth 2.1 and FAPI 2.0 profiles, signed request objects, DPoP and mutual TLS.
+* PKCE, issuer identification (RFC 9207), pushed authorization requests and full ID token validation are always on. OAuth 2.1 and FAPI 2.0 profiles, signed request objects, DPoP and mutual TLS are optional.
 * Several providers, set up from presets on the settings page or defined in code, with connection test and security grade.
 * Access conditions on claims; users are created and/or linked, profile fields and roles are mapped from claims.
 * Claims from the ID token, the UserInfo response or the access token (JWT access tokens, e.g. Keycloak roles).
