@@ -28,9 +28,12 @@ sed -i.bak "s/public const VERSION = '[^']*';/public const VERSION = '$version';
 php -r '
     [$file, $root, $version] = array_slice($argv, 1);
     $composer = json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+    // Libraries in the version of the archive; development builds (e.g. 1.0.0-dev) use the branch alias, which
+    // satisfies the version ranges between the packages.
+    $libraries = preg_match("/^\\d+\\.\\d+\\.\\d+$/", $version) === 1 ? $version : strtok($version, ".") . ".x-dev";
     $packages = [];
     foreach (glob($root . "/packages/*/composer.json") as $manifest) {
-        $packages[json_decode(file_get_contents($manifest), true)["name"]] = $version;
+        $packages[json_decode(file_get_contents($manifest), true)["name"]] = $libraries;
     }
     unset($composer["require-dev"], $composer["autoload-dev"]);
     $composer["version"] = $version;
