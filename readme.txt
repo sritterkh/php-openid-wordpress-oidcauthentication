@@ -77,5 +77,8 @@ Which data the provider processes, and under which terms, is decided by the prov
 
 == Changelog ==
 
+= 1.2.0 =
+* The release archive sets the version of the stylesheets and scripts.
+
 = 1.1.0 =
 * First release.
