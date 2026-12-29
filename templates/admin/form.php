@@ -156,15 +156,9 @@ foreach ($oidcauthentication_methods as $oidcauthentication_value => $oidcauthen
                 <th scope="row"><?php esc_html_e('Security profiles', 'oidcauthentication'); ?></th>
                 <td>
                     <fieldset>
-                        <?php
-                        $oidcauthentication_profiles = [
-    'oauth21' => __('OAuth 2.1', 'oidcauthentication'),
-    'fapi2-security' => __('FAPI 2.0 Security Profile (PAR, private_key_jwt or mutual TLS, sender-constrained tokens)', 'oidcauthentication'),
-    'legacy' => __('Legacy, for providers that cannot meet current best practice (not recommended)', 'oidcauthentication'),
-                        ];
-$oidcauthentication_selected = is_array($values['profiles'] ?? null) ? $values['profiles'] : [];
-foreach ($oidcauthentication_profiles as $oidcauthentication_value => $oidcauthentication_label) :
-    ?>
+                        <?php $oidcauthentication_profiles = ['oauth21' => __('OAuth 2.1', 'oidcauthentication'), 'fapi2-security' => __('FAPI 2.0 Security Profile (PAR, private_key_jwt or mutual TLS, sender-constrained tokens)', 'oidcauthentication'), 'legacy' => __('Legacy, for providers that cannot meet current best practice (not recommended)', 'oidcauthentication')]; ?>
+                        <?php $oidcauthentication_selected = is_array($values['profiles'] ?? null) ? $values['profiles'] : []; ?>
+                        <?php foreach ($oidcauthentication_profiles as $oidcauthentication_value => $oidcauthentication_label) : ?>
                             <label><input type="checkbox" name="provider[profiles][]" value="<?php echo esc_attr($oidcauthentication_value); ?>" <?php checked(in_array($oidcauthentication_value, $oidcauthentication_selected, true)); ?>> <?php echo esc_html($oidcauthentication_label); ?></label><br>
                         <?php endforeach; ?>
                     </fieldset>
