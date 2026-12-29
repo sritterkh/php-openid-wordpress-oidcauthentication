@@ -3,6 +3,13 @@
 All notable changes to this plugin are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the plugin adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- The release archive sets the version of the plugin's stylesheets and scripts (`Plugin::VERSION`) and checks that
+  the plugin header, `readme.txt` and the code carry the same version.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added

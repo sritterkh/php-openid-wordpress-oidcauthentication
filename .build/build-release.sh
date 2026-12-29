@@ -24,6 +24,7 @@ for file in oidcauthentication.php uninstall.php readme.txt LICENSE CHANGELOG.md
 done
 sed -i.bak "s/^ \* Version: .*/ * Version:           $version/" "$work/source/oidcauthentication.php" && rm "$work/source/oidcauthentication.php.bak"
 sed -i.bak "s/^Stable tag: .*/Stable tag: $version/" "$work/source/readme.txt" && rm "$work/source/readme.txt.bak"
+sed -i.bak "s/public const VERSION = '[^']*';/public const VERSION = '$version';/" "$work/source/src/Plugin.php" && rm "$work/source/src/Plugin.php.bak"
 php -r '
     [$file, $root, $version] = array_slice($argv, 1);
     $composer = json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
@@ -64,6 +65,14 @@ php -r '
     $composer["config"] = ["sort-packages" => true];
     file_put_contents($target, json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
 ' "$plugin/composer.json" "$work/scoped/composer.json" "$version"
+
+# The version appears in the plugin header, in readme.txt and in Plugin::VERSION (versions of stylesheets and scripts).
+for check in "oidcauthentication.php: \* Version: *$version\$" "readme.txt:^Stable tag: $version\$" "src/Plugin.php:public const VERSION = '$version';"; do
+    if ! grep -Eq "${check#*:}" "$work/scoped/${check%%:*}"; then
+        echo "The version $version is missing in ${check%%:*}." >&2
+        exit 1
+    fi
+done
 
 # 3. The archive: one folder named after the plugin slug, as WordPress expects.
 mv "$work/scoped" "$work/oidcauthentication"
