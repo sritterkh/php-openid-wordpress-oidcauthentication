@@ -30,16 +30,16 @@
         "ext-sodium": "*",
         "php": ">=8.4",
         "nyholm/psr7": "^1.8.2",
-        "sritterkh/integration-kit": "self.version",
-        "sritterkh/jose-web-token": "self.version",
-        "sritterkh/oauth-client": "self.version",
-        "sritterkh/openid-connect": "self.version",
+        "sritterkh/integration-kit": "^1.2",
+        "sritterkh/jose-web-token": "^1.1",
+        "sritterkh/oauth-client": "^1.1",
+        "sritterkh/openid-connect": "^1.1",
         "symfony/yaml": "^7.4 || ^8.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.5 || ^13.5",
         "roots/wordpress-no-content": "^7.2",
-        "sritterkh/oauth-test-kit": "self.version",
+        "sritterkh/oauth-test-kit": "^1.1",
         "wordpress/sqlite-database-integration": "3.2.1"
     },
     "repositories": [
@@ -69,5 +69,10 @@
     },
     "config": {
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
     }
 }
