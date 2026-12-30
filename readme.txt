@@ -77,6 +77,9 @@ Which data the provider processes, and under which terms, is decided by the prov
 
 == Changelog ==
 
+= 1.3.0 =
+* Requires the current releases of the php-openid libraries; no changes of its own.
+
 = 1.2.0 =
 * The release archive sets the version of the stylesheets and scripts.
 

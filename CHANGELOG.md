@@ -3,6 +3,11 @@
 All notable changes to this plugin are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the plugin adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-30
+
+Released because `sritterkh/oauth-client` 1.3.0 and `sritterkh/integration-kit` 1.3.0 are required; no changes of
+its own.
+
 ## [1.2.0] - 2026-12-29
 
 ### Fixed
