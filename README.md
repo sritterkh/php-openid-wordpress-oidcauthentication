@@ -93,6 +93,26 @@ Register these URLs at the provider (`{provider}` is the key below `providers`):
 | Initiate login URI | `…?action=oidcauthentication-initiate&provider={provider}` |
 | Request URIs (JAR by reference) | `…?action=oidcauthentication-request-object&provider={provider}&id=` |
 
+## Protocol options
+
+Most options have a field on the settings page; providers as code take the full array schema of
+`sritterkh/openid-connect`. Options that only exist in code are marked.
+
+| Feature | Settings page | Providers as code |
+|---|---|---|
+| Client authentication | *Client authentication* (*Automatic* negotiates) with *Client secret*, *Client private key* or *Client certificate (mutual TLS)* | `client.authentication.method`, `secret`, `key`, `key_passphrase` |
+| Mutual TLS (client certificate, certificate-bound tokens) | *Client certificate (mutual TLS)*; *Sender-constrained tokens*: Mutual TLS | `extensions.mtls`: `certificate`, `key`, `passphrase` |
+| Pushed authorization requests | *Pushed authorization requests* | `settings.pushed_authorization_requests`; code only: `settings.require_pushed_authorization_requests` |
+| Signed request objects | *Signed request objects*: signed, or signed by reference | `extensions.jar`: `key`, `key_passphrase`, `by_reference` |
+| DPoP | *Sender-constrained tokens*: DPoP, required or when supported | `extensions.dpop`: `required` |
+| Issuer identification (RFC 9207) | automatic | code only: `settings.require_issuer_parameter: true` |
+| Security profiles | *Security profiles*: OAuth 2.1, FAPI 2.0, Legacy | `profiles: [oauth21]`, `fapi2-security`, `legacy` |
+| Encrypted ID tokens and UserInfo | – | code only: `openid_connect.id_token_decryption`: `key`, `key_passphrase`, `algorithms`, `content_algorithms` |
+| Authentication age | – | code only: `openid_connect.default_max_age`, `require_auth_time` |
+| Sign-up at the provider | – | link to `wp-login.php?action=oidcauthentication-login&provider={provider}&register=1` |
+
+All features with their specifications and conformance tests: [features](https://sritterkh.github.io/php-openid/features/).
+
 ## Login
 
 - Buttons on the login page for every enabled provider (`login_form: false` hides one).
