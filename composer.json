@@ -30,9 +30,9 @@
         "ext-sodium": "*",
         "php": ">=8.4",
         "nyholm/psr7": "^1.8.2",
-        "sritterkh/integration-kit": "^1.2",
+        "sritterkh/integration-kit": "^1.3",
         "sritterkh/jose-web-token": "^1.1",
-        "sritterkh/oauth-client": "^1.1",
+        "sritterkh/oauth-client": "^1.3",
         "sritterkh/openid-connect": "^1.1",
         "symfony/yaml": "^7.4 || ^8.0"
     },
