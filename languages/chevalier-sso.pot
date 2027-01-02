@@ -1,0 +1,672 @@
+# Translations of Chevalier SSO for OpenID Connect.
+# Copyright (C) 2026 Steffen Ritter
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Chevalier SSO for OpenID Connect\n"
+"Report-Msgid-Bugs-To: https://github.com/sritterkh/php-openid/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: chevalier-sso\n"
+
+msgid "Single sign-on"
+msgstr ""
+
+msgid "Identities at login providers that sign in as this user. They are linked at the first login; unlink an identity to make the next login with it a first login again."
+msgstr ""
+
+msgid "Provider"
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "Issuer"
+msgstr ""
+
+msgid "Last login"
+msgstr ""
+
+msgid "No linked identity."
+msgstr ""
+
+msgid "Unlink"
+msgstr ""
+
+msgid "Subject (\"sub\") at the provider"
+msgstr ""
+
+msgid "Link identity"
+msgstr ""
+
+msgid "The identity was linked."
+msgstr ""
+
+msgid "The identity was unlinked."
+msgstr ""
+
+msgid "Select a provider and enter the subject of the user at the provider."
+msgstr ""
+
+msgid "This identity is already linked to another user."
+msgstr ""
+
+msgid "You are not allowed to change the linked identities."
+msgstr ""
+
+msgid "OpenID Connect"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "You are not allowed to manage the login providers."
+msgstr ""
+
+msgid "A provider with this identifier exists already."
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
+
+msgid "Sign in with Microsoft"
+msgstr ""
+
+msgid "Sign in with Google"
+msgstr ""
+
+msgid "Sign in with your company account"
+msgstr ""
+
+msgid "Sign in with Bare.ID"
+msgstr ""
+
+msgid "shown in the Bare.ID administration"
+msgstr ""
+
+msgid "Self-hosted Keycloak."
+msgstr ""
+
+msgid "Microsoft Entra ID (formerly Azure AD) for Microsoft 365 organisations."
+msgstr ""
+
+msgid "Google accounts and Google Workspace."
+msgstr ""
+
+msgid "Active Directory Federation Services for on-premises Active Directory."
+msgstr ""
+
+msgid "Auth0 by Okta, a hosted identity platform."
+msgstr ""
+
+msgid "Any OpenID Provider supporting OpenID Connect Discovery."
+msgstr ""
+
+msgid "Managed Keycloak from Germany with passkeys, MFA and account self-service."
+msgstr ""
+
+msgid "excellent"
+msgstr ""
+
+msgid "good"
+msgstr ""
+
+msgid "acceptable"
+msgstr ""
+
+msgid "weak"
+msgstr ""
+
+msgid "insecure"
+msgstr ""
+
+#, php-format
+msgid "The authorization server cannot be used: %s"
+msgstr ""
+
+msgid "Check the issuer and the server configuration."
+msgstr ""
+
+msgid "The legacy profile disables current best practice (e.g. mandatory PKCE and TLS)."
+msgstr ""
+
+msgid "Use the baseline or a stricter profile once the authorization server supports it."
+msgstr ""
+
+#, php-format
+msgid "Strict security profiles are active (%s)."
+msgstr ""
+
+msgid "The baseline profile (OAuth 2.0 Security Best Current Practice) is active."
+msgstr ""
+
+msgid "Consider the OAuth 2.1 profile or a stricter one such as FAPI 2.0 for sensitive applications."
+msgstr ""
+
+#, php-format
+msgid "\"%s\" does not use TLS."
+msgstr ""
+
+msgid "Use https for all endpoints and redirect URIs."
+msgstr ""
+
+msgid "Plain HTTP is used on loopback addresses, which is acceptable for local development only."
+msgstr ""
+
+msgid "Use https for all non-local deployments."
+msgstr ""
+
+msgid "All endpoints and redirect URIs use TLS."
+msgstr ""
+
+msgid "PKCE is not used: authorization codes can be injected or stolen."
+msgstr ""
+
+msgid "Use an authorization server supporting PKCE with S256."
+msgstr ""
+
+#, php-format
+msgid "PKCE is used with %s."
+msgstr ""
+
+msgid "Use S256; \"plain\" does not protect against interception."
+msgstr ""
+
+msgid "Authorization responses must identify their issuer (mix-up attack protection)."
+msgstr ""
+
+msgid "The authorization server does not advertise issuer identification in authorization responses."
+msgstr ""
+
+msgid "Enable RFC 9207 support at the authorization server, especially when several servers are used."
+msgstr ""
+
+#, php-format
+msgid "Tokens signed with %s are accepted."
+msgstr ""
+
+msgid "Restrict the accepted algorithms to PS256, ES256 or EdDSA if the server supports them."
+msgstr ""
+
+#, php-format
+msgid "The setting \"%1$s\" is %2$s seconds."
+msgstr ""
+
+msgid "Reduce the value to limit the window for replay and stale transactions."
+msgstr ""
+
+msgid "Access and refresh tokens are bound to a key of the client (DPoP): stolen tokens cannot be used."
+msgstr ""
+
+msgid "Access tokens are bound to the TLS client certificate: stolen tokens cannot be used."
+msgstr ""
+
+msgid "The client presents a certificate, but the server does not issue certificate-bound access tokens."
+msgstr ""
+
+msgid "Enable certificate-bound access tokens at the server or use DPoP."
+msgstr ""
+
+msgid "Access tokens are bearer tokens: whoever obtains them can use them."
+msgstr ""
+
+msgid "The server supports sender-constrained tokens: enable DPoP or mTLS."
+msgstr ""
+
+msgid "Use sender-constrained tokens (DPoP or mTLS) when the server supports them."
+msgstr ""
+
+msgid "Request objects are unsigned (\"alg\": \"none\") and protect nothing."
+msgstr ""
+
+msgid "Sign request objects with the client key."
+msgstr ""
+
+msgid "Authorization requests are signed request objects: their integrity and origin are verified by the server."
+msgstr ""
+
+msgid "Authorization requests are pushed to the server; the browser only carries a reference."
+msgstr ""
+
+msgid "Pushed authorization requests are disabled."
+msgstr ""
+
+msgid "Enable PAR to keep authorization request parameters out of the browser."
+msgstr ""
+
+msgid "The server does not support pushed authorization requests."
+msgstr ""
+
+msgid "Enable PAR (RFC 9126) at the authorization server if possible."
+msgstr ""
+
+msgid "Pushed authorization requests are used if the server supports them."
+msgstr ""
+
+#, php-format
+msgid "The client authenticates with \"%s\"."
+msgstr ""
+
+msgid "Server-side applications are confidential clients: register a key and use private_key_jwt."
+msgstr ""
+
+msgid "Use private_key_jwt: no shared secret has to be stored or transmitted."
+msgstr ""
+
+#, php-format
+msgid "Client assertions are signed with %s."
+msgstr ""
+
+#, php-format
+msgid "The client secret has only %s bytes."
+msgstr ""
+
+msgid "Use a randomly generated secret of at least 32 bytes."
+msgstr ""
+
+#, php-format
+msgid "The client key is an RSA key with %s bits."
+msgstr ""
+
+msgid "RSA keys of at least 3072 bits or elliptic curve keys are recommended beyond 2030."
+msgstr ""
+
+#, php-format
+msgid "The client credentials cannot be resolved: %s"
+msgstr ""
+
+msgid "Check the key and secret references."
+msgstr ""
+
+#, php-format
+msgid "ID tokens are only accepted when signed with the registered algorithm %s."
+msgstr ""
+
+#, php-format
+msgid "ID tokens may also be addressed to %s."
+msgstr ""
+
+msgid "Only trust additional audiences that are part of the same application."
+msgstr ""
+
+msgid "ID tokens must be encrypted to the client."
+msgstr ""
+
+msgid "The provider can sign UserInfo responses."
+msgstr ""
+
+msgid "Register a signed UserInfo response (\"userinfo_signed_response_alg\") to protect the claims end to end."
+msgstr ""
+
+msgid "or"
+msgstr ""
+
+msgid "Your account at the login provider does not have access to this site. Please contact the site administrator if you need access."
+msgstr ""
+
+msgid "Your account at the login provider is not linked to a user of this site. Please contact the site administrator."
+msgstr ""
+
+msgid "You are not allowed to sign in to this site."
+msgstr ""
+
+msgid "No user account could be created for you. Please contact the site administrator."
+msgstr ""
+
+msgid "The sign-in was cancelled."
+msgstr ""
+
+msgid "The sign-in took too long or was started in another browser. Please try again."
+msgstr ""
+
+#, php-format
+msgid "Signing in with the login provider failed. Please try again. (%s)"
+msgstr ""
+
+msgid "Please sign in with your organisation’s login provider; signing in with a password is disabled for your account."
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "This provider is defined in code and cannot be edited here."
+msgstr ""
+
+msgid "URLs to register at the provider"
+msgstr ""
+
+msgid "Register the redirect URI for the client at the provider; for logout also the post-logout redirect URI and the back-channel or front-channel logout URI, depending on what the provider supports."
+msgstr ""
+
+msgid "Connection and security"
+msgstr ""
+
+msgid "The provider cannot be used:"
+msgstr ""
+
+msgid "Connected: the provider metadata is valid."
+msgstr ""
+
+#, php-format
+msgid "Grade %1$s (%2$d of 100 points)"
+msgstr ""
+
+msgid "Negotiated configuration"
+msgstr ""
+
+msgid "Client authentication"
+msgstr ""
+
+msgid "Pushed authorization requests (PAR)"
+msgstr ""
+
+msgid "PKCE"
+msgstr ""
+
+msgid "Issuer identification (RFC 9207)"
+msgstr ""
+
+msgid "Findings"
+msgstr ""
+
+msgid "Public client keys"
+msgstr ""
+
+msgid "Register these keys (JWK Set) for the client at the provider:"
+msgstr ""
+
+msgid "Endpoints"
+msgstr ""
+
+msgid "Back to the providers"
+msgstr ""
+
+msgid "The provider was saved."
+msgstr ""
+
+msgid "The provider was deleted."
+msgstr ""
+
+msgid "The settings were saved."
+msgstr ""
+
+msgid "The provider was not saved:"
+msgstr ""
+
+msgid "Add provider"
+msgstr ""
+
+#, php-format
+msgid "The provider \"%s\" is invalid and not offered:"
+msgstr ""
+
+msgid "No login provider yet"
+msgstr ""
+
+msgid "Add your identity provider to let users sign in with their account there."
+msgstr ""
+
+msgid "Identifier"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Test and assess"
+msgstr ""
+
+msgid "Code (read-only)"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Providers can also be defined in code (constant CHEVALIER_SSO_CONFIG or the filter chevalier_sso_providers); they appear here read-only."
+msgstr ""
+
+msgid "Password logins"
+msgstr ""
+
+msgid "Who may sign in with a password"
+msgstr ""
+
+msgid "Everybody"
+msgstr ""
+
+msgid "Users not linked to a login provider"
+msgstr ""
+
+msgid "Users without the roles selected below"
+msgstr ""
+
+msgid "Nobody: only login providers"
+msgstr ""
+
+msgid "Application passwords are not affected. In an emergency, define CHEVALIER_SSO_ALLOW_PASSWORD_LOGIN in wp-config.php to allow password logins again."
+msgstr ""
+
+msgid "Roles that must use a login provider"
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Choose a preset. The form is filled with secure defaults; the best options are negotiated from the provider's metadata automatically."
+msgstr ""
+
+msgid "Issuer:"
+msgstr ""
+
+msgid "Use preset"
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "A value is stored. Leave the field empty to keep it."
+msgstr ""
+
+msgid "Edit provider"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Selects the icon; the protocol is always standard OpenID Connect."
+msgstr ""
+
+msgid "Lower-case letters, digits, \"-\" and \"_\". It is part of the redirect URI and cannot be changed later."
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Button label"
+msgstr ""
+
+msgid "Availability"
+msgstr ""
+
+msgid "Show a button on the login page"
+msgstr ""
+
+msgid "Logging out of WordPress also ends the session at the provider"
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+msgid "The metadata is discovered from {issuer}/.well-known/openid-configuration."
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Automatic (strongest supported method)"
+msgstr ""
+
+msgid "None (public client)"
+msgstr ""
+
+msgid "Client secret"
+msgstr ""
+
+msgid "Stored encrypted. References such as env://OIDC_CLIENT_SECRET or file:///run/secrets/oidc are stored as they are."
+msgstr ""
+
+msgid "Client private key"
+msgstr ""
+
+msgid "A file reference, or the key itself (PEM or JWK), which is stored encrypted. The public key to register is shown after saving."
+msgstr ""
+
+msgid "Key passphrase"
+msgstr ""
+
+msgid "Client certificate (mutual TLS)"
+msgstr ""
+
+msgid "Certificate file"
+msgstr ""
+
+msgid "Key file"
+msgstr ""
+
+msgid "WordPress presents the certificate to the provider (requires the cURL extension)."
+msgstr ""
+
+msgid "Scopes"
+msgstr ""
+
+msgid "In addition to \"openid\", e.g. \"profile email\"."
+msgstr ""
+
+msgid "Security"
+msgstr ""
+
+msgid "Security profiles"
+msgstr ""
+
+msgid "OAuth 2.1"
+msgstr ""
+
+msgid "FAPI 2.0 Security Profile (PAR, private_key_jwt or mutual TLS, sender-constrained tokens)"
+msgstr ""
+
+msgid "Legacy, for providers that cannot meet current best practice (not recommended)"
+msgstr ""
+
+msgid "The baseline (OAuth 2.0 Security Best Current Practice) is always active."
+msgstr ""
+
+msgid "Pushed authorization requests"
+msgstr ""
+
+msgid "Use them if the provider supports them (recommended)"
+msgstr ""
+
+msgid "Signed request objects"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Signed"
+msgstr ""
+
+msgid "Signed, by reference"
+msgstr ""
+
+msgid "Sender-constrained tokens"
+msgstr ""
+
+msgid "DPoP, required (the provider must support it)"
+msgstr ""
+
+msgid "DPoP, when the provider supports it"
+msgstr ""
+
+msgid "Mutual TLS (client certificate)"
+msgstr ""
+
+msgid "Binds the tokens to WordPress, so stolen tokens are useless."
+msgstr ""
+
+msgid "Users"
+msgstr ""
+
+msgid "Access conditions"
+msgstr ""
+
+msgid "Only users whose claims meet these conditions may sign in; empty: every user of the provider. One condition per line: \"claim = value\"; \"claim = *\" requires the claim to be present."
+msgstr ""
+
+msgid "At least one condition"
+msgstr ""
+
+msgid "All conditions"
+msgstr ""
+
+msgid "Link existing users, create new ones"
+msgstr ""
+
+msgid "Always create new users"
+msgstr ""
+
+msgid "Only existing users"
+msgstr ""
+
+msgid "Link existing users by verified e-mail address"
+msgstr ""
+
+msgid "Only enable this if the provider verifies e-mail addresses reliably: whoever controls the address there gets access to the WordPress user."
+msgstr ""
+
+msgid "Role of new users"
+msgstr ""
+
+msgid "Default role of the site"
+msgstr ""
+
+msgid "Role mapping"
+msgstr ""
+
+msgid "One rule per line: \"claim = value => role\"."
+msgstr ""
+
+msgid "Remove mapped roles the user no longer has at the provider"
+msgstr ""
+
+msgid "Field mapping"
+msgstr ""
+
+msgid "One line per field: \"field = claim\"; empty: e-mail address and names from the standard claims. Fields: email, first_name, last_name, display_name, nickname, url, description, locale, and user meta as \"meta.<key>\"."
+msgstr ""
+
+msgid "Claims"
+msgstr ""
+
+msgid "Claims come from the ID token and the UserInfo response combined. A prefix takes a claim from one source: \"id_token:groups\", \"userinfo:groups\" or \"access_token:roles\" (access tokens issued as JWT, e.g. roles of Keycloak or Microsoft Entra ID); nested claims with dots, e.g. \"access_token:realm_access.roles\"."
+msgstr ""
+
+msgid "Save provider"
+msgstr ""
+
+msgid "Delete this provider? Users linked to it can no longer sign in with it."
+msgstr ""
+
+msgid "Delete provider"
+msgstr ""
+
+msgid "Chevalier SSO is incomplete: its dependencies are missing. Install the release archive or run \"composer install\"."
+msgstr ""

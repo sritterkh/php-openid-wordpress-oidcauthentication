@@ -1,0 +1,52 @@
+/* Login buttons of OpenID Connect Authentication */
+.chevalier-sso-buttons {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0 0 16px;
+}
+
+.login .chevalier-sso-buttons .chevalier-sso-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 40px;
+	box-sizing: border-box;
+	white-space: normal;
+	text-align: center;
+}
+
+.chevalier-sso-button img {
+	flex: none;
+	width: 20px;
+	height: 20px;
+}
+
+.login form .chevalier-sso-separator {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0;
+	color: #646970;
+	font-size: 13px;
+}
+
+.chevalier-sso-separator::before,
+.chevalier-sso-separator::after {
+	content: "";
+	flex: 1;
+	border-top: 1px solid #dcdcde;
+}
+
+/* Password logins disabled for everybody: only the provider buttons remain. */
+.chevalier-sso-password-disabled #loginform > p,
+.chevalier-sso-password-disabled #loginform .user-pass-wrap,
+.chevalier-sso-password-disabled #nav {
+	display: none;
+}
+
+.chevalier-sso-password-disabled #loginform .chevalier-sso-buttons {
+	margin: 0;
+}

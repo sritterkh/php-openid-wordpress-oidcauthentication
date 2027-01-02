@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Integration tests run against a real WordPress (roots/wordpress-no-content) on SQLite, installed into a
+    temporary directory by the bootstrap:
+        vendor/bin/phpunit -c phpunit.integration.xml.dist
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd"
+         bootstrap="tests/Integration/bootstrap.php"
+         cacheDirectory=".phpunit.cache/integration"
+         colors="true"
+         executionOrder="random"
+         failOnDeprecation="true"
+         failOnNotice="true"
+         failOnRisky="true"
+         failOnWarning="true"
+         beStrictAboutOutputDuringTests="true"
+         requireCoverageMetadata="true">
+    <testsuites>
+        <testsuite name="wordpress-integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+    <source ignoreIndirectDeprecations="true">
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+</phpunit>

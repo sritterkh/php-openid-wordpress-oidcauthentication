@@ -1,0 +1,78 @@
+{
+    "name": "sritterkh/wordpress-chevalier-sso",
+    "description": "Chevalier SSO for OpenID Connect: complete, secure-by-default single sign-on for WordPress with PKCE, PAR, DPoP, logout, provisioning and a security grade per provider.",
+    "license": "MIT",
+    "type": "wordpress-plugin",
+    "keywords": [
+        "wordpress",
+        "plugin",
+        "openid-connect",
+        "oidc",
+        "oauth2",
+        "sso",
+        "login",
+        "keycloak",
+        "entra-id"
+    ],
+    "authors": [
+        {
+            "name": "Steffen Ritter",
+            "homepage": "https://github.com/sritterkh"
+        }
+    ],
+    "homepage": "https://github.com/sritterkh/php-openid",
+    "support": {
+        "issues": "https://github.com/sritterkh/php-openid/issues",
+        "source": "https://github.com/sritterkh/php-openid",
+        "security": "https://github.com/sritterkh/php-openid/security/policy"
+    },
+    "require": {
+        "ext-sodium": "*",
+        "php": ">=8.4",
+        "nyholm/psr7": "^1.8.2",
+        "sritterkh/integration-kit": "^1.3",
+        "sritterkh/jose-web-token": "^1.1",
+        "sritterkh/oauth-client": "^1.3",
+        "sritterkh/openid-connect": "^1.1",
+        "symfony/yaml": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5 || ^13.5",
+        "roots/wordpress-no-content": "^7.2",
+        "sritterkh/oauth-test-kit": "^1.1",
+        "wordpress/sqlite-database-integration": "3.2.1"
+    },
+    "repositories": [
+        {
+            "type": "package",
+            "package": {
+                "name": "wordpress/sqlite-database-integration",
+                "version": "3.2.1",
+                "type": "wordpress-plugin",
+                "dist": {
+                    "type": "zip",
+                    "url": "https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.1.zip"
+                }
+            }
+        }
+    ],
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "Sritterkh\\WordPressChevalierSso\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sritterkh\\WordPressChevalierSso\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    }
+}

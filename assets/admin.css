@@ -1,0 +1,97 @@
+/* Settings › OpenID Connect */
+.chevalier-sso-admin .chevalier-sso-icon {
+	vertical-align: middle;
+	margin-right: 6px;
+}
+
+.chevalier-sso-presets {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+	margin: 16px 0;
+}
+
+.chevalier-sso-preset {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.chevalier-sso-preset h2 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+}
+
+.chevalier-sso-preset p:last-child {
+	margin-top: auto;
+}
+
+.chevalier-sso-empty {
+	padding: 24px;
+	border: 1px dashed #c3c4c7;
+	background: #fff;
+	text-align: center;
+}
+
+.chevalier-sso-badge,
+.chevalier-sso-grade {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.chevalier-sso-grade {
+	padding: 4px 10px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.chevalier-sso-badge--success,
+.chevalier-sso-grade--success {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.chevalier-sso-badge--info,
+.chevalier-sso-grade--info {
+	background: #f0f6fc;
+	color: #0a4b78;
+}
+
+.chevalier-sso-badge--warning,
+.chevalier-sso-grade--warning {
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.chevalier-sso-badge--error,
+.chevalier-sso-grade--error {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.chevalier-sso-rating {
+	width: 110px;
+}
+
+.chevalier-sso-urls th {
+	width: 220px;
+}
+
+.chevalier-sso-delete {
+	margin-top: -8px;
+}
+
+.chevalier-sso-hidden {
+	display: none;
+}
