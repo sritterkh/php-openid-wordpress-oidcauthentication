@@ -143,13 +143,13 @@ final class UserProfile
             'link_taken' => ['error', __('This identity is already linked to another user.', 'chevalier-sso')],
         ];
         if (isset($messages[$notice])) {
-            printf('<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr($messages[$notice][0]), esc_html($messages[$notice][1]));
+            \printf('<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr($messages[$notice][0]), esc_html($messages[$notice][1]));
         }
     }
 
     private static function date(int $timestamp): string
     {
-        $format = implode(' ', array_filter([get_option('date_format'), get_option('time_format')], is_string(...)));
+        $format = implode(' ', array_filter([get_option('date_format'), get_option('time_format')], \is_string(...)));
         $date = $timestamp > 0 ? wp_date($format !== '' ? $format : 'Y-m-d H:i', $timestamp) : false;
 
         return \is_string($date) ? $date : '–';

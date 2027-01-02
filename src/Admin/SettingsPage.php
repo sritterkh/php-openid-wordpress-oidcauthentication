@@ -56,7 +56,7 @@ final class SettingsPage
      */
     public static function url(array $parameters = []): string
     {
-        return add_query_arg(array_map(rawurlencode(...), ['page' => self::SLUG] + $parameters), admin_url('options-general.php'));
+        return add_query_arg(\array_map(rawurlencode(...), ['page' => self::SLUG] + $parameters), admin_url('options-general.php'));
     }
 
     public function render(): void
@@ -135,7 +135,7 @@ final class SettingsPage
         check_admin_referer('chevalier_sso_save_settings');
         $this->authorize();
         $mode = isset($_POST['password_login']) && \is_string($_POST['password_login']) ? sanitize_key(wp_unslash($_POST['password_login'])) : '';
-        $roles = isset($_POST['password_login_roles']) && \is_array($_POST['password_login_roles']) ? array_map('sanitize_key', wp_unslash($_POST['password_login_roles'])) : [];
+        $roles = isset($_POST['password_login_roles']) && \is_array($_POST['password_login_roles']) ? \array_map('sanitize_key', wp_unslash($_POST['password_login_roles'])) : [];
         $settings = new PluginSettings(PasswordLogin::tryFrom($mode) ?? PasswordLogin::Allowed, array_values(array_intersect($roles, array_keys(wp_roles()->get_names()))));
         update_option(PluginSettings::OPTION, $settings->toArray(), false);
         $this->redirect(self::url(['notice' => 'settings']));

@@ -86,7 +86,7 @@ final class LoginForm
             return '';
         }
         $attributes = shortcode_atts(['provider' => '', 'redirect_to' => ''], \is_array($attributes) ? $attributes : [], 'chevalier_sso_login');
-        $only = \is_string($attributes['provider']) && $attributes['provider'] !== '' ? array_values(array_filter(array_map('trim', explode(',', $attributes['provider'])), static fn(string $identifier): bool => $identifier !== '')) : null;
+        $only = \is_string($attributes['provider']) && $attributes['provider'] !== '' ? array_values(array_filter(\array_map('trim', explode(',', $attributes['provider'])), static fn(string $identifier): bool => $identifier !== '')) : null;
         $redirectTo = \is_string($attributes['redirect_to']) && $attributes['redirect_to'] !== '' ? $attributes['redirect_to'] : self::currentUrl();
 
         return $this->buttons($redirectTo, $only);

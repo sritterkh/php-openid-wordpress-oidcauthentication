@@ -100,7 +100,7 @@ final class AdminTest extends IntegrationTestCase
         self::assertFalse(get_option(ProviderRepository::OPTION));
 
         parse_str((string) parse_url($location, \PHP_URL_QUERY), $query);
-        $_GET = array_map(strval(...), array_filter($query, is_string(...)));
+        $_GET = \array_map(\strval(...), array_filter($query, \is_string(...)));
         $html = $this->render();
         self::assertStringContainsString('The provider was not saved:', $html);
         self::assertStringContainsString('value="not a url"', $html, 'the submitted values are kept');

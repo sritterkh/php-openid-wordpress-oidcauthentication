@@ -88,7 +88,7 @@ abstract class IntegrationTestCase extends TestCase
     protected function configureProviders(array $providers): void
     {
         update_option(ProviderRepository::OPTION, $providers, false);
-        $this->provider->registerClient('wordpress', self::CLIENT_SECRET, array_map(self::redirectUri(...), array_keys($providers)));
+        $this->provider->registerClient('wordpress', self::CLIENT_SECRET, \array_map(self::redirectUri(...), array_keys($providers)));
     }
 
     /**
@@ -217,7 +217,7 @@ abstract class IntegrationTestCase extends TestCase
         $answer = $this->provider->sendRequest(new Request($method, $url, $headers, $body));
 
         return [
-            'headers' => array_map(static fn(array $values): string => implode(', ', $values), $answer->getHeaders()),
+            'headers' => \array_map(static fn(array $values): string => implode(', ', $values), $answer->getHeaders()),
             'body' => (string) $answer->getBody(),
             'response' => ['code' => $answer->getStatusCode(), 'message' => $answer->getReasonPhrase()],
             'cookies' => [],

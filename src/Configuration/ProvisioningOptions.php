@@ -53,7 +53,7 @@ final class ProvisioningOptions
                 throw ConfigurationException::invalid(\sprintf('The user field "%s" cannot be set from claims; use one of %s or "meta.<key>".', esc_html($field), esc_html(implode(', ', array_keys(self::PROFILE_FIELDS)))));
             }
         }
-        foreach ([$defaultRole, ...array_map(static fn(RoleMappingRule $rule): string => $rule->role, $roleMapping)] as $role) {
+        foreach ([$defaultRole, ...\array_map(static fn(RoleMappingRule $rule): string => $rule->role, $roleMapping)] as $role) {
             if ($role !== null && preg_match('/^[a-z0-9_-]+$/', $role) !== 1) {
                 throw ConfigurationException::invalid(\sprintf('"%s" is not a valid role name.', esc_html($role)));
             }
@@ -90,7 +90,7 @@ final class ProvisioningOptions
             ?? throw ConfigurationException::invalid('"provisioning.mode" must be one of: link, create, create_and_link.');
 
         $claimMapping = $config['claim_mapping'] ?? null;
-        if ($claimMapping !== null && (!\is_array($claimMapping) || array_filter($claimMapping, is_string(...)) !== $claimMapping)) {
+        if ($claimMapping !== null && (!\is_array($claimMapping) || array_filter($claimMapping, \is_string(...)) !== $claimMapping)) {
             throw ConfigurationException::invalid('"provisioning.claim_mapping" must map user fields to claim names.');
         }
 
@@ -132,7 +132,7 @@ final class ProvisioningOptions
      */
     public function claimReferences(): array
     {
-        return [...$this->access->references(), ...array_values($this->claimMapping), ...array_map(static fn(RoleMappingRule $rule): string => $rule->claim, $this->roleMapping), $this->usernameClaim];
+        return [...$this->access->references(), ...array_values($this->claimMapping), ...\array_map(static fn(RoleMappingRule $rule): string => $rule->claim, $this->roleMapping), $this->usernameClaim];
     }
 
     /**
@@ -145,12 +145,12 @@ final class ProvisioningOptions
             'link_by_verified_email' => $this->linkByVerifiedEmail,
             'default_role' => $this->defaultRole,
             'claim_mapping' => $this->claimMapping,
-            'role_mapping' => array_map(static fn(RoleMappingRule $rule): array => ['claim' => $rule->claim, 'value' => $rule->value, 'role' => $rule->role], $this->roleMapping),
+            'role_mapping' => \array_map(static fn(RoleMappingRule $rule): array => ['claim' => $rule->claim, 'value' => $rule->value, 'role' => $rule->role], $this->roleMapping),
             'role_sync' => $this->synchronizeRoles ? 'sync' : 'add',
             'username_claim' => $this->usernameClaim,
             'access' => [
                 'match' => $this->access->match,
-                'rules' => array_map(static fn($condition): array => ['claim' => $condition->claim, 'value' => $condition->value], $this->access->conditions),
+                'rules' => \array_map(static fn($condition): array => ['claim' => $condition->claim, 'value' => $condition->value], $this->access->conditions),
             ],
         ];
     }

@@ -218,8 +218,8 @@ final class UserProvisioner
         if ($options->roleMapping === []) {
             return;
         }
-        $granted = array_unique(array_map(static fn(RoleMappingRule $rule): string => $rule->role, array_filter($options->roleMapping, static fn(RoleMappingRule $rule): bool => $rule->matches($claims))));
-        $managed = array_unique(array_map(static fn(RoleMappingRule $rule): string => $rule->role, $options->roleMapping));
+        $granted = array_unique(\array_map(static fn(RoleMappingRule $rule): string => $rule->role, array_filter($options->roleMapping, static fn(RoleMappingRule $rule): bool => $rule->matches($claims))));
+        $managed = array_unique(\array_map(static fn(RoleMappingRule $rule): string => $rule->role, $options->roleMapping));
 
         foreach ($granted as $role) {
             if (!\in_array($role, $user->roles, true) && wp_roles()->is_role($role)) {

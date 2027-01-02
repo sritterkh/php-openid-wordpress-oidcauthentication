@@ -33,7 +33,7 @@ final class Endpoints
     public function url(Provider $provider, string $endpoint, array $parameters = []): string
     {
         return add_query_arg(
-            array_map(rawurlencode(...), ['action' => self::ACTION_PREFIX . $endpoint, 'provider' => $provider->identifier] + $parameters),
+            \array_map(rawurlencode(...), ['action' => self::ACTION_PREFIX . $endpoint, 'provider' => $provider->identifier] + $parameters),
             site_url('wp-login.php', 'login'),
         );
     }

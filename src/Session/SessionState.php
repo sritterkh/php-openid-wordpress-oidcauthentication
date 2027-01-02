@@ -71,7 +71,7 @@ final class SessionState
         if (!\is_array($data) || !\is_string($data['provider'] ?? null) || !\is_string($data['iss'] ?? null) || !\is_string($data['sub'] ?? null) || !\is_int($data['auth_time'] ?? null)) {
             return null;
         }
-        $amr = \is_array($data['amr'] ?? null) ? array_values(array_filter($data['amr'], is_string(...))) : [];
+        $amr = \is_array($data['amr'] ?? null) ? array_values(array_filter($data['amr'], \is_string(...))) : [];
 
         return new self(
             $data['provider'],

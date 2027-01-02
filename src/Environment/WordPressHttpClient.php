@@ -151,9 +151,9 @@ final class WordPressHttpClient implements ClientInterface
 
         $normalized = [];
         foreach ($headers as $name => $values) {
-            $values = array_values(array_filter(\is_array($values) ? $values : [$values], is_scalar(...)));
+            $values = array_values(array_filter(\is_array($values) ? $values : [$values], \is_scalar(...)));
             if (\is_string($name) && $name !== '' && $values !== []) {
-                $normalized[$name] = array_map(strval(...), $values);
+                $normalized[$name] = \array_map(\strval(...), $values);
             }
         }
 

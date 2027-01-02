@@ -39,7 +39,7 @@ final class ProviderForm
         $list = static function (string $field) use ($string): array {
             $parts = preg_split('/[\s,]+/', $string($field));
 
-            return array_values(array_filter(array_map('trim', $parts === false ? [] : $parts), static fn(string $value): bool => $value !== ''));
+            return array_values(array_filter(\array_map('trim', $parts === false ? [] : $parts), static fn(string $value): bool => $value !== ''));
         };
         /** @param list<string> $path */
         $old = static function (array $path) use ($existing): ?string {
@@ -103,11 +103,11 @@ final class ProviderForm
             'mode' => $string('provisioning_mode') !== '' ? $string('provisioning_mode') : 'create_and_link',
             'link_by_verified_email' => $flag('link_by_verified_email'),
             'default_role' => $string('default_role') !== '' ? $string('default_role') : null,
-            'role_mapping' => array_map(static fn(array $rule): array => ['claim' => $rule['claim'], 'value' => $rule['value'], 'role' => $rule['target']], LineFormat::rules($string('role_mapping'))),
+            'role_mapping' => \array_map(static fn(array $rule): array => ['claim' => $rule['claim'], 'value' => $rule['value'], 'role' => $rule['target']], LineFormat::rules($string('role_mapping'))),
             'role_sync' => $flag('role_sync') ? 'sync' : 'add',
             'access' => [
                 'match' => $string('access_match') === 'all' ? 'all' : 'any',
-                'rules' => array_map(static fn(array $pair): array => ['claim' => $pair[0], 'value' => $pair[1]], LineFormat::pairs($string('access_rules'))),
+                'rules' => \array_map(static fn(array $pair): array => ['claim' => $pair[0], 'value' => $pair[1]], LineFormat::pairs($string('access_rules'))),
             ],
         ];
         if ($claimMapping !== []) {
@@ -127,7 +127,7 @@ final class ProviderForm
             'issuer' => $string('issuer'),
             'client' => ['id' => $string('client_id'), 'authentication' => $authentication],
             'scopes' => $list('scopes'),
-            'profiles' => array_values(array_intersect(array_filter(\is_array($input['profiles'] ?? null) ? $input['profiles'] : [], is_string(...)), ['oauth21', 'fapi2-security', 'legacy'])),
+            'profiles' => array_values(array_intersect(array_filter(\is_array($input['profiles'] ?? null) ? $input['profiles'] : [], \is_string(...)), ['oauth21', 'fapi2-security', 'legacy'])),
             'settings' => ['pushed_authorization_requests' => $flag('pushed_authorization_requests')],
             'provisioning' => $provisioning,
         ];
@@ -187,8 +187,8 @@ final class ProviderForm
             'client_key' => self::isReference($key) ? $key : '',
             'client_key_stored' => $key !== '',
             'client_key_passphrase_stored' => $text(['client', 'authentication', 'key_passphrase']) !== '',
-            'scopes' => implode(' ', array_filter(\is_array($get(['scopes'])) ? $get(['scopes']) : [], is_string(...))),
-            'profiles' => array_values(array_filter(\is_array($get(['profiles'])) ? $get(['profiles']) : [], is_string(...))),
+            'scopes' => implode(' ', array_filter(\is_array($get(['scopes'])) ? $get(['scopes']) : [], \is_string(...))),
+            'profiles' => array_values(array_filter(\is_array($get(['profiles'])) ? $get(['profiles']) : [], \is_string(...))),
             'pushed_authorization_requests' => $get(['settings', 'pushed_authorization_requests'], true) !== false,
             'request_objects' => \is_array($jar) ? (($jar['by_reference'] ?? false) === true ? 'reference' : 'value') : '',
             'token_binding' => \is_array($dpop) ? (($dpop['required'] ?? true) !== false ? 'dpop_required' : 'dpop_optional') : (\is_array($mtls) && !\in_array($method, self::CERTIFICATE_METHODS, true) ? 'mtls' : ''),
